@@ -22,20 +22,43 @@
 * **Application:** The Streamlit dashboard is implemented in `Assignment_4/app.py`.
 * **Installation & Execution:** Refer to [`Assignment_4/README.md`](Assignment_4/README.md) for detailed instructions on setting up the environment, installing dependencies, and running the dashboard locally.
 
-## 1. Visual Analytics Interface
+## 1. Build Your Final Visual Analytics Interface
 
-### System Architecture and Coordinated Views
-* Overview of Curio pipeline
-* Explaination of interaction
+### Multiple Visualizations
 
-### New Functionality
+The final dashboard includes two complementary visualizations:
 
-### Evaluation-Driven Refinements From Assignment #3
-* Change 1 Trajectory Paths across time
-* Change 2 - Cross time location highlighting
-* Change 3 - In-Chart quadrant annotation
+- **Study Space Reliability Scatterplot:** Compares the mean seat availability and variability in seat availability across the six study locations. This helps identify which locations have consistently high or low seat availability and which experience greater fluctuations.
 
-## 2. Data Investigation & Findings
+- **Temporal Availability Line Chart:** Displays mean seat availability across five time periods (9 AM, 11 AM, 1 PM, 3 PM, and 5 PM). This helps users examine temporal patterns, identify changes in availability throughout the day, and compare these patterns across locations.
+
+Together, these visualizations provide two perspectives on study-space availability: overall reliability across locations and temporal changes throughout the day.
+
+### Coordinated Interaction
+
+The dashboard implements linked selection between the two visualizations. When a user clicks a location in either chart, that location remains highlighted in both visualizations, while the other locations become less visible. Clicking the selected location again or using the "Clear Location Selection" button restores all locations to full visibility.
+
+This allows users to follow the same study location across both visualizations and compare its overall reliability with its temporal availability patterns.
+
+### Meaningful Interactions
+
+The dashboard provides additional interactions to support data exploration:
+
+- **Weekday Filter:** Allows users to select a specific weekday or view all weekdays. Both visualizations update based on the selected filter, allowing users to compare availability patterns across different days.
+- **Hover Details:** Displays additional information when users hover over data points, including mean availability, variability, time of day, and observation counts.
+- **Clear Location Selection:** Allows users to restore all locations to full visibility after selecting a location.
+
+### New Functionality Beyond Assignment 3
+
+Assignment 4 builds on the visualizations developed in previous assignments by integrating them into a single interactive Streamlit dashboard focused on study-space availability and reliability. While the earlier assignments focused on developing and evaluating individual visualizations, the final dashboard combines these views into a more comprehensive tool for exploring seat availability across study locations and throughout the day. The dashboard also introduces new functionality, including coordinated location selection and a weekday filter. Unlike Assignment 3, which displayed averages across all weekdays, the new filter allows users to examine availability patterns for individual weekdays. Together, these additions provide a more flexible and connected way to compare study-space reliability and availability across locations, times, and weekdays.
+
+### Assignment 3 Evaluation-Driven Refinements
+
+The Assignment 3 evaluation revealed opportunities to improve how users interpret and compare information in the visualizations. Participants achieved higher overall accuracy with the static visualization (70.8%) than with the interactive visualization (50.0%). Looking specifically at the task of identifying quantitative differences, participants achieved 83.3% accuracy with the static visualization and 41.7% with the interactive visualization. These results suggested that navigating between views and interpreting the interactive visualizations may have made comparisons more difficult. In response, Assignment 4 brings the visualizations together in one dashboard, displays all five time periods simultaneously in the temporal line chart, and adds quadrant labels to provide clearer context for interpreting the reliability scatterplot. These changes are intended to make comparisons across locations and time periods more direct and easier to understand.
+
+The evaluation also showed that participants took longer to complete tasks with the interactive visualization (159.1 seconds on average, compared to 112.3 seconds for the static visualization) and reported slightly lower confidence (5.9 compared to 6.5). This highlighted an opportunity to make exploration more straightforward and reduce the effort required to compare information across views. Assignment 4 addresses this through linked location selection, allowing users to follow the same study location across both visualizations without having to independently identify it in each chart. This creates a more connected exploration experience and helps users relate overall study-space reliability to availability patterns throughout the day.
+
+## 2. Investigate Your Data and Report Findings
 
 ### Finding 1
 
@@ -45,9 +68,9 @@
 
 ### Unresolved Question
 
-## 3. Project Evolution From Assignment 1 to Assignment 4
+## 3. Document the Evolution of Your Project
 
-## 4. Development Process & Individual Contributions
+## 4. Development Process and Individual Contributions
 
 ### Technical Challenges
 
