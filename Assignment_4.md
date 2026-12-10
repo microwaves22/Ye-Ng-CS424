@@ -31,7 +31,10 @@ The final dashboard includes two complementary visualizations:
 Together, these visualizations provide two perspectives on study-space availability: overall reliability across locations and temporal changes throughout the day.
 
 ![Reliability Scatterplot](Visualizations_4/reliability_scatterplot_4.png)
+**Figure 1.** Study Space Reliability Scatterplot comparing mean seat availability and variability across the six study locations.
+
 ![Temporal Availability Line Chart](Visualizations_4/temporal_line_chart_4.png)
+**Figure 2.** Temporal Availability Line Chart showing mean seat availability across five time periods for the six study locations.
 
 ### Coordinated Interaction
 
@@ -40,7 +43,10 @@ The dashboard implements linked selection between the two visualizations. When a
 This allows users to follow the same study location across both visualizations and compare its overall reliability with its temporal availability patterns.
 
 ![Coordinated Scatterplot](Visualizations_4/coordinated_scatterplot_4.png)
+**Figure 3.** Coordinated location selection highlighting the same study location across both visualizations.
+
 ![Coordinated Line Chart](Visualizations_4/coordinated_line_chart_4.png)
+**Figure 4.** Coordinated location selection highlighting the same study location across both visualizations.
 
 ### Meaningful Interactions
 
@@ -51,7 +57,10 @@ The dashboard provides additional interactions to support data exploration:
 - **Clear Location Selection:** Allows users to restore all locations to full visibility after selecting a location.
 
 ![Weekly Filter on Scatterplot](Visualizations_4/friday_scatterplot_4.png)
+**Figure 5.** Weekday filter on Friday applied to the Study Space Reliability Scatterplot.
+
 ![Weekly Filter on Line Chart](Visualizations_4/friday_line_chart_4.png)
+**Figure 6.** Weekday filter on Friday applied to the Temporal Availability Line Chart.
 
 ### New Functionality Beyond Assignment 3
 
@@ -65,13 +74,19 @@ The Assignment 3 evaluation revealed opportunities to improve how users interpre
 
 The evaluation also showed that participants took longer to complete tasks with the interactive visualization (159.1 seconds on average, compared to 112.3 seconds for the static visualization) and reported slightly lower confidence (5.9 compared to 6.5). This highlighted an opportunity to make exploration more straightforward and reduce the effort required to compare information across views. Assignment 4 addresses this through linked location selection, allowing users to follow the same study location across both visualizations without having to independently identify it in each chart. This creates a more connected exploration experience and helps users relate overall study-space reliability to availability patterns throughout the day.
 
-#### Before
+### Before
 ![Static Visualization From Assignment 3](Visualizations_4/static_3.png)
-![Interactive Visualization From Assignment 3](Visualizations_4/interactive_3.png)
+**Figure 7.** Assignment 3 original static visualization.
 
-#### After
+![Interactive Visualization From Assignment 3](Visualizations_4/interactive_3.png)
+**Figure 8.** Assignment 3 original interactive visualization.
+
+### After
 ![Reliability Scatterplot](Visualizations_4/reliability_scatterplot_4.png)
+**Figure 9.** Assignment 4 Study Space Reliability Scatterplot showing mean seat availability and variability across the six study locations.
+
 ![Temporal Availability Line Chart](Visualizations_4/temporal_line_chart_4.png)
+**Figure 10.** Assignment 4 Temporal Availability Line Chart showing mean seat availability across five time periods.
 
 ## 2. Investigate Your Data and Report Findings
 
