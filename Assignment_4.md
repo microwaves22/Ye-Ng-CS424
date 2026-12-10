@@ -7,12 +7,6 @@
 * Task 4 - Elizabeth & Michelle
 * Extra Credit - Michelle
 
-### Additional Notes
-* Elizabeth will get Task 1 done by the end of the weekend
-* Michelle will get started on some parts of the tasks while Elizabeth does Task 1
-* Spend Monday to Wednesday wrapping everything up
-* Extended due date: Wednesday, 12/9
-
 ## Setup & Running Instructions
 * **Prereqs:** Python 3.10+, Curio
 * **Data & Scripts:** 
