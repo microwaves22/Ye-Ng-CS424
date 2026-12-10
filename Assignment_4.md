@@ -64,9 +64,9 @@ The dashboard provides additional interactions to support data exploration:
 
 ### New Functionality Beyond Assignment 3
 
-UPDATE: Include the clear button here too
+Assignment 4 builds on the visualizations developed in previous assignments by integrating them into a single interactive Streamlit dashboard focused on study-space availability and reliability. While the earlier assignments focused on developing and evaluating individual visualizations, the final dashboard combines these views into a more comprehensive tool for exploring seat availability across study locations and throughout the day.
 
-Assignment 4 builds on the visualizations developed in previous assignments by integrating them into a single interactive Streamlit dashboard focused on study-space availability and reliability. While the earlier assignments focused on developing and evaluating individual visualizations, the final dashboard combines these views into a more comprehensive tool for exploring seat availability across study locations and throughout the day. The dashboard also introduces new functionality, including coordinated location selection and a weekday filter. Unlike Assignment 3, which displayed averages across all weekdays, the new filter allows users to examine availability patterns for individual weekdays. Together, these additions provide a more flexible and connected way to compare study-space reliability and availability across locations, times, and weekdays.
+The dashboard also introduces new functionality, including coordinated location selection, a clear selection button, and a weekday filter. Coordinated selection allows users to highlight the same location in both visualizations, while the clear button restores all locations to full visibility. Unlike Assignment 3, which displayed averages across all weekdays, the new filter allows users to examine availability patterns for individual weekdays. Together, these additions provide a more flexible and connected way to compare study-space reliability and availability across locations, times, and weekdays.
 
 ### Assignment 3 Evaluation-Driven Refinements
 
@@ -76,17 +76,17 @@ The evaluation also showed that participants took longer to complete tasks with 
 
 ### Before
 ![Static Visualization From Assignment 3](Visualizations_4/static_3.png)
-**Figure 7.** Assignment 3 original static visualization.
+**Figure 7.** Assignment 3 original static visualization with no coordination between views.
 
 ![Interactive Visualization From Assignment 3](Visualizations_4/interactive_3.png)
-**Figure 8.** Assignment 3 original interactive visualization.
+**Figure 8.** Assignment 3 original interactive visualization with no coordination between views.
 
 ### After
 ![Reliability Scatterplot](Visualizations_4/reliability_scatterplot_4.png)
-**Figure 9.** Assignment 4 Study Space Reliability Scatterplot showing mean seat availability and variability across the six study locations.
+**Figure 9.** Assignment 4 Study Space Reliability Scatterplot showing mean seat availability and variability across the six study locations and is coordinated with another plot.
 
 ![Temporal Availability Line Chart](Visualizations_4/temporal_line_chart_4.png)
-**Figure 10.** Assignment 4 Temporal Availability Line Chart showing mean seat availability across five time periods.
+**Figure 10.** Assignment 4 Temporal Availability Line Chart showing mean seat availability across five time periods and is coordinated with another plot.
 
 ## 2. Investigate Your Data and Report Findings
 
