@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -23,12 +22,12 @@ def select_location(chart_key):
 
 # Configure the application
 st.set_page_config(
-    page_title="UIC Study Space Analysis",
+    page_title="CDRLC Study Space Analysis",
     layout="wide"
 )
 
 # Application title
-st.title("UIC Study Space Analysis")
+st.title("CDRLC Study Space Analysis")
 
 st.write(
     """
@@ -49,8 +48,10 @@ with st.expander("How to use this dashboard"):
           throughout the day.
         - **Weekday filter:** Update both visualizations to examine
           a specific weekday or all weekdays.
-        - **Linked selection:** Click a location in either chart to
-          highlight it in both visualizations.
+        - **Linked selection:** Click a data point (marker) in either
+          chart to highlight that location in both visualizations.
+          In the temporal chart, click one of the five markers rather
+          than the connecting line.
         - **Clear selection:** Restore all locations to full visibility.
         - **Hover:** View additional details and observation counts.
         """
@@ -75,6 +76,24 @@ if selected_day == "All Weekdays":
     filtered_df = df.copy()
 else:
     filtered_df = df[df["day_of_week"] == selected_day]
+
+location_order = [
+    "1st Floor Sandella Cafe",
+    "1st Floor Lobby Area",
+    "1st Floor CS Study Lounge",
+    "2nd Floor CS Study Lounge Collaborative",
+    "2nd Floor CS Study Lounge Quiet",
+    "4th Floor Study lounge"
+]
+
+location_colors = {
+    "1st Floor Sandella Cafe": "#4EA8DE",
+    "1st Floor Lobby Area": "#FFBE0B",
+    "1st Floor CS Study Lounge": "#52B788",
+    "2nd Floor CS Study Lounge Collaborative": "#FF6B6B",
+    "2nd Floor CS Study Lounge Quiet": "#F15BB5",
+    "4th Floor Study lounge": "#2EC4B6"
+}
 
 # Display the amount of data included after filtering
 st.sidebar.caption(
@@ -109,8 +128,10 @@ fig = px.scatter(
     reliability,
     x="mean",
     y="std",
-    custom_data=["location"],
+    custom_data=["location", "count"],
     color="location",
+    category_orders={"location": location_order},
+    color_discrete_map=location_colors,
     hover_name="location",
     hover_data={
         "mean": ":.2f",
@@ -123,10 +144,20 @@ fig = px.scatter(
         "location": "Study Location",
         "count": "Observations"
     },
-    title="Average Availability vs. Variability"
+    title="Average Availability vs. Variability",
 )
 
-# Add reference lines
+fig.update_traces(
+    marker=dict(size=8),
+    hovertemplate=(
+        "<b>%{hovertext}</b><br><br>"
+        "Mean Availability = %{x:.2f}%<br>"
+        "Availability Standard Deviation = %{y:.2f} percentage points<br>"
+        "Observations = %{customdata[1]}"
+        "<extra></extra>"
+    )
+)
+
 # Add reference lines
 fig.add_hline(
     y=std_reference,
@@ -143,7 +174,7 @@ fig.add_vline(
 # Add quadrant explanations
 fig.add_annotation(
     x=mean_reference + (reliability["mean"].max() - mean_reference) / 2,
-    y=std_reference / 2,
+    y=std_reference * 0.82,
     text="High Availability<br>Low Variability",
     showarrow=False,
     font=dict(size=12, color="green")
@@ -151,7 +182,7 @@ fig.add_annotation(
 
 fig.add_annotation(
     x=(reliability["mean"].min() + mean_reference) / 2,
-    y=std_reference / 2,
+    y=std_reference * 0.82,
     text="Low Availability<br>Low Variability",
     showarrow=False,
     font=dict(size=12, color="gray")
@@ -197,8 +228,6 @@ st.plotly_chart(
     selection_mode="points"
 )
 
-
-
 # Calculate average availability by location and time
 temporal = (
     filtered_df.groupby(["location", "time"])["availability_rate"]
@@ -210,7 +239,15 @@ temporal = (
 temporal["mean"] *= 100
 
 # Ensure times appear in chronological order
-time_order = ["9:00", "11:00", "13:00", "15:00", "17:00"]
+time_order = ["9 AM", "11 AM", "1 PM", "3 PM", "5 PM"]
+
+temporal["time"] = temporal["time"].replace({
+    "9:00": "9 AM",
+    "11:00": "11 AM",
+    "13:00": "1 PM",
+    "15:00": "3 PM",
+    "17:00": "5 PM"
+})
 
 temporal["time"] = pd.Categorical(
     temporal["time"],
@@ -227,15 +264,19 @@ fig2 = px.line(
     temporal,
     x="time",
     y="mean",
-    custom_data=["location"],
+    custom_data=["location", "count"],
     color="location",
+    category_orders={
+        "location": location_order,
+        "time": time_order
+    },
+    color_discrete_map=location_colors,
     markers=True,
     hover_name="location",
     hover_data={
         "mean": ":.2f",
         "count": True
     },
-    category_orders={"time": time_order},
     labels={
         "time": "Time of Day",
         "mean": "Mean Availability (%)",
@@ -243,6 +284,17 @@ fig2 = px.line(
         "count": "Observations"
     },
     title="Average Seat Availability by Time of Day"
+)
+
+fig2.update_traces(
+    marker=dict(size=8),
+    hovertemplate=(
+        "<b>%{hovertext}</b><br><br>"
+        "Time of Day = %{x}<br>"
+        "Mean Availability = %{y:.2f}%<br>"
+        "Observations = %{customdata[1]}"
+        "<extra></extra>"
+    )
 )
 
 fig2.update_layout(
@@ -267,5 +319,5 @@ st.plotly_chart(
     key="temporal_chart",
     on_select=lambda: select_location("temporal_chart"),
     selection_mode="points",
-    config={"clickDistance": 30}
+    config={"clickDistance": 10}
 )
