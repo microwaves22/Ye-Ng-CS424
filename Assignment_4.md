@@ -1,5 +1,9 @@
 # Task 1: Visual Analytics Interface
 
+
+
+
+
 ## DELETE THIS LATER: The plan for splitting the work
 * Task 1 - Elizabeth
 * Task 2 - Elizabeth & Michelle
@@ -7,12 +11,16 @@
 * Task 4 - Elizabeth & Michelle
 * Extra Credit - Michelle
 
+
+
+
+
 ## Setup & Running Instructions
-* **Prereqs:** Python 3.10+, Curio
-* **Data & Scripts:** 
-** CDLRC Data `name.csv`
-** Extra Credit clustering script ('name.py')
-* **How to Run:** smth to be added
+
+* **Prerequisites:** Python 3 and pip.
+* **Data:** The dashboard uses `Data/transformed_study_data.csv`, located in the repository's `Data` folder.
+* **Application:** The Streamlit dashboard is implemented in `Assignment_4/app.py`.
+* **Installation & Execution:** Refer to [`Assignment_4/README.md`](Assignment_4/README.md) for detailed instructions on setting up the environment, installing dependencies, and running the dashboard locally.
 
 ## 1. Visual Analytics Interface
 
