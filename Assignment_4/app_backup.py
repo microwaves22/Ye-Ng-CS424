@@ -1,32 +1,35 @@
+# Last updated to reflect app.py: 12/10 at 2:30 PM
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-# Track the currently selected study location
+
+# Application state
 if "selected_location" not in st.session_state:
     st.session_state.selected_location = None
 
 
-# Update selection when a chart point is clicked
+# Update the selected location when a chart point is clicked
 def select_location(chart_key):
     points = st.session_state[chart_key].selection.points
 
     if points:
         clicked_location = points[0]["customdata"][0]
 
-        # Toggle off if the selected location is clicked again
+        # Deselect the location if it is clicked again
         if st.session_state.selected_location == clicked_location:
             st.session_state.selected_location = None
         else:
             st.session_state.selected_location = clicked_location
 
-# Configure the application
+
+# Dashboard setup
 st.set_page_config(
     page_title="CDRLC Study Space Analysis",
     layout="wide"
 )
 
-# Application title
 st.title("CDRLC Study Space Analysis")
 
 st.write(
@@ -36,9 +39,13 @@ st.write(
     Use the visualizations to compare overall reliability, examine
     availability patterns throughout the day, and investigate
     differences across weekdays.
+
+    Select a location in either visualization to highlight it in both
+    charts. Scroll between the visualizations to compare its results.
     """
 )
 
+# Explain dashboard features and interactions
 with st.expander("How to use this dashboard"):
     st.markdown(
         """
@@ -50,33 +57,40 @@ with st.expander("How to use this dashboard"):
           a specific weekday or all weekdays.
         - **Linked selection:** Click a data point (marker) in either
           chart to highlight that location in both visualizations.
-          In the temporal chart, click one of the five markers rather
-          than the connecting line.
+          In the temporal chart, click one of the five markers
+          rather than the connecting line.
         - **Clear selection:** Restore all locations to full visibility.
         - **Hover:** View additional details and observation counts.
         """
     )
 
-# Load the dataset
+
+# Load and filter data
 df = pd.read_csv("../Data/transformed_study_data.csv")
 
-
-# Weekday filter
 st.sidebar.header("Filters")
 
-day_options = ["All Weekdays", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+day_options = [
+    "All Weekdays",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+]
 
 selected_day = st.sidebar.selectbox(
     "Select a weekday:",
     day_options
 )
 
-# Filter the dataset
+# Filter observations by weekday
 if selected_day == "All Weekdays":
     filtered_df = df.copy()
 else:
     filtered_df = df[df["day_of_week"] == selected_day]
 
+# Define consistent location colors and ordering
 location_order = [
     "1st Floor Sandella Cafe",
     "1st Floor Lobby Area",
@@ -95,18 +109,20 @@ location_colors = {
     "4th Floor Study lounge": "#2EC4B6"
 }
 
-# Display the amount of data included after filtering
+# Display the number of observations and dates
 st.sidebar.caption(
     f"Showing {len(filtered_df)} observations "
     f"across {filtered_df['date'].nunique()} dates."
 )
 
-# Clear selected location
+# Clear the current location selection
 if st.sidebar.button("Clear Location Selection"):
     st.session_state.selected_location = None
 
 
-# Calculate reliability statistics for each location
+# Reliability scatterplot
+
+# Calculate mean availability, standard deviation, and observation count
 reliability = (
     filtered_df.groupby("location")["availability_rate"]
     .agg(["mean", "std", "count"])
@@ -117,13 +133,13 @@ reliability = (
 reliability["mean"] *= 100
 reliability["std"] *= 100
 
-# Calculate overall reference values
+# Calculate reference values for the quadrant divisions
 mean_reference = reliability["mean"].mean()
 std_reference = reliability["std"].mean()
 
-# Display the reliability scatterplot
 st.subheader("Study Space Reliability")
 
+# Compare average availability and variability across locations
 fig = px.scatter(
     reliability,
     x="mean",
@@ -147,6 +163,7 @@ fig = px.scatter(
     title="Average Availability vs. Variability",
 )
 
+# Format markers and hover details
 fig.update_traces(
     marker=dict(size=8),
     hovertemplate=(
@@ -171,7 +188,7 @@ fig.add_vline(
     line_color="gray"
 )
 
-# Add quadrant explanations
+# Label the four quadrants
 fig.add_annotation(
     x=mean_reference + (reliability["mean"].max() - mean_reference) / 2,
     y=std_reference * 0.82,
@@ -204,6 +221,7 @@ fig.add_annotation(
     font=dict(size=12, color="gray")
 )
 
+# Configure scatterplot layout and legend
 fig.update_layout(
     legend_title_text="Study Location",
     height=600,
@@ -220,6 +238,7 @@ for trace in fig.data:
         else 0.15
     )
 
+# Display scatterplot and enable location selection
 st.plotly_chart(
     fig,
     use_container_width=True,
@@ -228,7 +247,10 @@ st.plotly_chart(
     selection_mode="points"
 )
 
-# Calculate average availability by location and time
+
+# Temporal line chart
+
+# Calculate mean availability and observation count by location and time
 temporal = (
     filtered_df.groupby(["location", "time"])["availability_rate"]
     .agg(["mean", "count"])
@@ -238,7 +260,7 @@ temporal = (
 # Convert availability to percentages
 temporal["mean"] *= 100
 
-# Ensure times appear in chronological order
+# Define the chronological order of time periods
 time_order = ["9 AM", "11 AM", "1 PM", "3 PM", "5 PM"]
 
 temporal["time"] = temporal["time"].replace({
@@ -249,6 +271,7 @@ temporal["time"] = temporal["time"].replace({
     "17:00": "5 PM"
 })
 
+# Set time periods in chronological order
 temporal["time"] = pd.Categorical(
     temporal["time"],
     categories=time_order,
@@ -257,9 +280,9 @@ temporal["time"] = pd.Categorical(
 
 temporal = temporal.sort_values("time")
 
-# Display the temporal line chart
 st.subheader("Availability Throughout the Day")
 
+# Show average availability across time periods
 fig2 = px.line(
     temporal,
     x="time",
@@ -286,6 +309,7 @@ fig2 = px.line(
     title="Average Seat Availability by Time of Day"
 )
 
+# Format markers and hover details
 fig2.update_traces(
     marker=dict(size=8),
     hovertemplate=(
@@ -297,6 +321,7 @@ fig2.update_traces(
     )
 )
 
+# Configure line chart layout and hover behavior
 fig2.update_layout(
     legend_title_text="Study Location",
     height=600,
@@ -313,6 +338,7 @@ for trace in fig2.data:
         else 0.15
     )
 
+# Display line chart and enable linked location selection
 st.plotly_chart(
     fig2,
     use_container_width=True,
