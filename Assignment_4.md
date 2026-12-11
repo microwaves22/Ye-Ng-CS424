@@ -1,40 +1,212 @@
 # Task 1: Visual Analytics Interface
 
 ## Setup & Running Instructions
-* **Prereqs:** Python 3.10+, Curio
-* **Data & Scripts:** 
-** CDLRC Data `name.csv`
-** Extra Credit clustering script ('name.py')
-* **How to Run:** smth to be added
 
-## 1. Visual Analytics Interface
+* **Prerequisites:** Python 3 and pip.
+* **Data:** The dashboard uses `Data/transformed_study_data.csv`, located in the repository's `Data` folder.
+* **Application:** The Streamlit dashboard is implemented in `Assignment_4/app.py`.
+* **Installation & Execution:** Refer to [`Assignment_4/README.md`](Assignment_4/README.md) for detailed instructions on setting up the environment, installing dependencies, and running the dashboard locally.
 
-### System Architecture and Coordinated Views
-* Overview of Curio pipeline
-* Explaination of interaction
+## 1. Build Your Final Visual Analytics Interface
 
-### New Functionality
+### Multiple Visualizations
 
-### Evaluation-Driven Refinements From Assignment #3
-* Change 1 Trajectory Paths across time
-* Change 2 - Cross time location highlighting
-* Change 3 - In-Chart quadrant annotation
+The final dashboard includes two complementary visualizations:
 
-## 2. Data Investigation & Findings
+- **Study Space Reliability Scatterplot:** Compares the mean seat availability and variability in seat availability across the six study locations. This helps identify which locations have consistently high or low seat availability and which experience greater fluctuations.
 
-### Finding 1
+- **Temporal Availability Line Chart:** Displays mean seat availability across five time periods (9 AM, 11 AM, 1 PM, 3 PM, and 5 PM). This helps users examine temporal patterns, identify changes in availability throughout the day, and compare these patterns across locations.
 
-### Finding 2
+Together, these visualizations provide two perspectives on study-space availability: overall reliability across locations and temporal changes throughout the day.
 
-### Finding 3
+![Reliability Scatterplot](Visualizations_4/reliability_scatterplot_4.png)
+**Figure 1.** Study Space Reliability Scatterplot comparing mean seat availability and variability across the six study locations.
 
-### Unresolved Question
+![Temporal Availability Line Chart](Visualizations_4/temporal_line_chart_4.png)
+**Figure 2.** Temporal Availability Line Chart showing mean seat availability across five time periods for the six study locations.
 
-## 3. Project Evolution From Assignment 1 to Assignment 4
+### Coordinated Interaction
 
-## 4. Development Process & Individual Contributions
+The dashboard implements linked selection between the two visualizations. When a user clicks a location in either chart, that location remains highlighted in both visualizations, while the other locations become less visible. Clicking the selected location again or using the "Clear Location Selection" button restores all locations to full visibility.
+
+This allows users to follow the same study location across both visualizations and compare its overall reliability with its temporal availability patterns.
+
+![Coordinated Scatterplot](Visualizations_4/coordinated_scatterplot_4.png)
+**Figure 3.** Coordinated location selection highlighting the same study location across both visualizations.
+
+![Coordinated Line Chart](Visualizations_4/coordinated_line_chart_4.png)
+**Figure 4.** Coordinated location selection highlighting the same study location across both visualizations.
+
+### Meaningful Interactions
+
+The dashboard provides additional interactions to support data exploration:
+
+- **Weekday Filter:** Allows users to select a specific weekday or view all weekdays. Both visualizations update based on the selected filter, allowing users to compare availability patterns across different days.
+- **Hover Details:** Displays additional information when users hover over data points, including mean availability, variability, time of day, and observation counts.
+- **Clear Location Selection:** Allows users to restore all locations to full visibility after selecting a location.
+
+![Weekly Filter on Scatterplot](Visualizations_4/friday_scatterplot_4.png)
+**Figure 5.** Weekday filter on Friday applied to the Study Space Reliability Scatterplot.
+
+![Weekly Filter on Line Chart](Visualizations_4/friday_line_chart_4.png)
+**Figure 6.** Weekday filter on Friday applied to the Temporal Availability Line Chart.
+
+### New Functionality Beyond Assignment 3
+
+Assignment 4 builds on the visualizations developed in previous assignments by integrating them into a single interactive Streamlit dashboard focused on study-space availability and reliability. While the earlier assignments focused on developing and evaluating individual visualizations, the final dashboard combines these views into a more comprehensive tool for exploring seat availability across study locations and throughout the day.
+
+The dashboard also introduces new functionality, including coordinated location selection, a clear selection button, and a weekday filter. Coordinated selection allows users to highlight the same location in both visualizations, while the clear button restores all locations to full visibility. Unlike Assignment 3, which displayed averages across all weekdays, the new filter allows users to examine availability patterns for individual weekdays. Together, these additions provide a more flexible and connected way to compare study-space reliability and availability across locations, times, and weekdays.
+
+### Assignment 3 Evaluation-Driven Refinements
+
+The Assignment 3 evaluation revealed opportunities to improve how users interpret and compare information in the visualizations. Participants achieved higher overall accuracy with the static visualization (70.8%) than with the interactive visualization (50.0%). Looking specifically at the task of identifying quantitative differences, participants achieved 83.3% accuracy with the static visualization and 41.7% with the interactive visualization. These results suggested that navigating between views and interpreting the interactive visualizations may have made comparisons more difficult. In response, Assignment 4 brings the visualizations together in one dashboard, displays all five time periods simultaneously in the temporal line chart, and adds quadrant labels to provide clearer context for interpreting the reliability scatterplot. These changes are intended to make comparisons across locations and time periods more direct and easier to understand.
+
+The evaluation also showed that participants took longer to complete tasks with the interactive visualization (159.1 seconds on average, compared to 112.3 seconds for the static visualization) and reported slightly lower confidence (5.9 compared to 6.5). This highlighted an opportunity to make exploration more straightforward and reduce the effort required to compare information across views. Assignment 4 addresses this through linked location selection, allowing users to follow the same study location across both visualizations without having to independently identify it in each chart. This creates a more connected exploration experience and helps users relate overall study-space reliability to availability patterns throughout the day.
+
+### Before
+![Static Visualization From Assignment 3](Visualizations_4/static_3.png)
+**Figure 7.** Assignment 3 original static visualization with no coordination between views.
+
+![Interactive Visualization From Assignment 3](Visualizations_4/interactive_3.png)
+**Figure 8.** Assignment 3 original interactive visualization with no coordination between views.
+
+### After
+![Reliability Scatterplot](Visualizations_4/reliability_scatterplot_4.png)
+**Figure 9.** Assignment 4 Study Space Reliability Scatterplot showing mean seat availability and variability across the six study locations and is coordinated with another plot.
+
+![Temporal Availability Line Chart](Visualizations_4/temporal_line_chart_4.png)
+**Figure 10.** Assignment 4 Temporal Availability Line Chart showing mean seat availability across five time periods and is coordinated with another plot.
+
+## 2. Investigate Your Data and Report Findings
+
+### Finding 1: Does Higher Seat Availability Correspond to More Consistent Availability Across Study Locations?
+
+#### **Analytical Question**
+Do study locations with higher average seat availability also provide more consistent availability, or do some locations experience substantial fluctuations despite having relatively high average availability?
+
+#### **Analytical Process**
+I used the Study Space Reliability Scatterplot with all weekdays selected to examine differences in seat availability and consistency across the six study locations. I hovered over each data point to collect its mean availability and standard deviation, then compared these measurements across locations. I also examined the locations' positions relative to the scatterplot's reference lines and quadrant labels to identify patterns between average availability and variability.
+
+#### **Finding**
+The results suggest that higher average seat availability does not necessarily correspond to greater variability, and that some locations offer a more dependable combination of availability and consistency than others.
+
+The 1st Floor CS Study Lounge provides the clearest example. It had the highest mean availability (71.84%) and the lowest standard deviation (14.02 percentage points), indicating that its relatively high availability was also consistent across the observations.
+
+However, the 1st Floor Sandella Cafe demonstrates that a moderate average availability does not necessarily mean availability is consistent. Although its mean availability was 56.16%, its standard deviation was 29.70 percentage points, indicating substantially greater fluctuations. Similarly, the 2nd Floor CS Study Lounge Quiet had both the lowest mean availability (40.41%) and highest standard deviation (31.73 percentage points).
+
+These comparisons show that study locations differ not only in how many seats are available on average, but also in how predictable that availability is. In particular, the 1st Floor CS Study Lounge stands out as a location that combines high availability with relatively low variability.
+
+#### **Supporting Evidence**
+![Reliability Scatterplot](Visualizations_4/reliability_scatterplot_4.png)
+**Figure 11.** Study Space Reliability Scatterplot showing mean seat availability and variability across the six study locations.
+
+| Study Location | Mean Availability (%) | Standard Deviation (percentage points) |
+|:---|---:|---:|
+| 1st Floor Sandella Cafe | 56.16 | 29.70 |
+| 1st Floor Lobby Area | 43.01 | 15.18 |
+| 1st Floor CS Study Lounge | **71.84** | **14.02** |
+| 2nd Floor CS Study Lounge Collaborative | 52.91 | 16.33 |
+| 2nd Floor CS Study Lounge Quiet | **40.41** | **31.73** |
+| 4th Floor Study Lounge | 57.53 | 15.86 |
+
+#### **Key Comparisons**
+
+- **Highest availability and reliability:** The 1st Floor CS Study Lounge had the highest mean availability (71.84%) and lowest standard deviation (14.02), suggesting that it provided the most reliable seat availability among the six locations.
+- **Lowest availability and reliability:** The 2nd Floor CS Study Lounge Quiet had the lowest mean availability (40.41%) and highest standard deviation (31.73), indicating that it had both lower average availability and less reliable, more fluctuating seat availability.
+- **Moderate availability with lower reliability:** Sandella Cafe had a mean availability of 56.16%, but its standard deviation was 29.70. Despite having higher average availability than the Lobby Area and both 2nd Floor study lounges, its seat availability was considerably less consistent.
+- **Similar average availability but different reliability:** Sandella Cafe and the 4th Floor Study Lounge had relatively similar mean availability (56.16% and 57.53%, respectively), but their standard deviations differed substantially (29.70 and 15.86). This demonstrates that similar average availability does not necessarily translate to similar reliability.
+
+#### **Interpretation and Limitations**
+The results suggest that students may benefit from considering both average availability and consistency when choosing a study location. A location with relatively high average availability may still experience substantial fluctuations, making available seating less predictable.
+
+However, the analysis is descriptive and does not establish why availability differs between locations. Additionally, the observations cover a limited number of days and time periods, so the results may not represent longer-term patterns.
+
+### Finding 2: How Does Seat Availability Change Throughout the Day Across Study Locations?
+
+#### **Analytical Question**
+How does seat availability change throughout the day at each study location, and which locations experience the greatest changes?
+
+#### **Analytical Process**
+I used the Temporal Availability Line Chart with all weekdays selected to examine how mean seat availability changes throughout the day across the six study locations. I selected individual data points to highlight each location's line, making it easier to distinguish and follow its availability pattern across the five time periods (9 AM, 11 AM, 1 PM, 3 PM, and 5 PM). I hovered over the data points to collect the mean availability values and compared each location's highest and lowest values to measure the magnitude of its daily fluctuations. I also referred to the Study Space Reliability Scatterplot to compare these daily patterns with each location's overall availability variability.
+
+#### **Finding**
+The results reveal two important patterns in seat availability throughout the day. First, all six study locations experience their lowest mean availability at 1 PM, followed by an increase later in the afternoon. Second, the magnitude of these changes varies considerably across locations, with some experiencing much larger fluctuations than others.
+
+The 2nd Floor CS Study Lounge Quiet experiences the greatest daily fluctuations. Its mean availability drops from 70.53% at 9 AM to just 9.10% at 1 PM, a decrease of 61.43 percentage points, before recovering to 73.31% by 5 PM. Sandella Cafe follows a similar pattern, with availability decreasing from 80.01% at 9 AM to 26.19% at 1 PM, a decrease of 53.82 percentage points, before increasing to 85.93% by 5 PM. These results demonstrate that both locations experience substantial midday decreases followed by strong recoveries later in the day.
+
+In contrast, the 1st Floor CS Study Lounge maintains the highest availability during the midday period, with 56.63% mean availability at 1 PM. It also experiences the smallest overall daily range at 28.85 percentage points, compared with 64.21 percentage points at the 2nd Floor Quiet Study Lounge and 59.74 percentage points at Sandella Cafe. This indicates that the 1st Floor CS Study Lounge maintains more consistent availability throughout the day.
+
+Overall, seat availability generally decreases from the morning toward 1 PM and then increases again by 5 PM across all six locations. The 2nd Floor CS Study Lounge Quiet and Sandella Cafe experience the greatest daily changes, while the 1st Floor CS Study Lounge experiences the smallest changes and maintains the highest midday availability. Therefore, although the locations share a similar daily availability pattern, the extent of their fluctuations differs substantially.
+
+#### **Supporting Evidence**
+![Temporal Availability Line Chart](Visualizations_4/temporal_line_chart_4.png)
+**Figure 12.** Temporal Availability Line Chart showing mean seat availability across five time periods for the six study locations.
+
+The following table summarizes the highest and lowest mean availability for each location across the five time periods. The daily range is calculated as the difference between the highest and lowest mean availability.
+
+| Study Location | Highest Availability (%) | Lowest Availability (%) | Daily Range (percentage points) |
+|:---|---:|---:|---:|
+| Sandella Cafe | 85.93 | 26.19 | **59.74** |
+| Lobby Area | 63.11 | 29.87 | 33.24 |
+| 1st Floor CS Study Lounge | 85.48 | 56.63 | **28.85** |
+| 2nd Floor Collaborative | 69.61 | 39.17 | 30.44 |
+| 2nd Floor Quiet | 73.31 | 9.10 | **64.21** |
+| 4th Floor Study Lounge | 71.41 | 42.23 | 29.18 |
+
+#### **Interpretation and Limitations**
+The results suggest that the time of day is an important consideration when choosing a study location. Since all six locations experience their lowest mean availability at 1 PM, students looking for available seating around midday may benefit from considering locations with higher availability during that period, such as the 1st Floor CS Study Lounge. In contrast, locations such as the 2nd Floor Quiet Study Lounge and Sandella Cafe may be less dependable during midday due to their larger fluctuations in availability.
+
+However, this analysis is based on average availability across the observed weekdays and time periods. These averages may not reflect the availability on every individual day, and the results do not establish why availability decreases around midday. Additionally, observations were collected at only five time periods per day, so changes occurring between those periods are not captured. The patterns identified may also differ outside the days and times included in the dataset.
+
+### Finding 3: Do the Most Reliable Study Locations Remain Consistent Across Weekdays?
+
+#### **Analytical Question**
+Do the study locations with the highest overall seat availability also maintain their advantage across individual weekdays, or does the best location for finding available seating depend on the day of the week?
+
+#### **Analytical Process**
+I used the weekday filter to examine seat availability separately for each of the five weekdays. For each day, I hovered over the data points in the Study Space Reliability Scatterplot to view the mean availability for each location. I used the x-axis to compare mean availability and identify the locations with the highest and lowest values. I also referred to the quadrant labels to help interpret the locations' overall availability. Particular attention was given to the 1st Floor CS Study Lounge, which had the highest overall mean availability in the full dataset, to determine whether it maintained its advantage across individual weekdays. I recorded its mean availability for each day to compare how it changed throughout the week.
+
+#### **Finding**
+The results show that the 1st Floor CS Study Lounge consistently maintains the highest mean seat availability across all five weekdays. Its mean availability was 69.43% on Monday, 69.22% on Tuesday, 66.09% on Wednesday, 74.37% on Thursday, and 80.11% on Friday. This indicates that its strong overall availability is not limited to a particular weekday, making it a consistently favorable study location throughout the observed week.
+
+Although the 1st Floor CS Study Lounge remained the highest-availability location each day, its mean availability varied throughout the week. Availability was relatively similar from Monday through Wednesday before increasing on Thursday and reaching its highest level on Friday. This suggests that while the location consistently performs well compared with the other study spaces, the amount of available seating still changes depending on the weekday.
+
+The lowest-availability location was also relatively consistent. The 2nd Floor CS Study Lounge Quiet had the lowest mean availability from Monday through Thursday, while the 1st Floor Lobby Area had the lowest mean availability on Friday. Overall, these results suggest that the 1st Floor CS Study Lounge maintains its advantage across weekdays, whereas the location with the least available seating can vary.
+
+#### **Supporting Evidence**
+![Weekly Filter on Scatterplot](Visualizations_4/friday_scatterplot_4.png)
+**Figure 13.** Study Space Reliability Scatterplot filtered to Friday, showing mean seat availability and variability across the six study locations.
+
+The following table summarizes the locations with the highest and lowest mean availability for each weekday, along with the mean availability of the 1st Floor CS Study Lounge.
+
+| Weekday | Highest Availability Location | Lowest Availability Location | 1st Floor CS Study Lounge Mean Availability (%) |
+|:---|:---|:---|---:|
+| Monday | 1st Floor CS Study Lounge | 2nd Floor Quiet | 69.43 |
+| Tuesday | 1st Floor CS Study Lounge | 2nd Floor Quiet | 69.22 |
+| Wednesday | 1st Floor CS Study Lounge | 2nd Floor Quiet | 66.09 |
+| Thursday | 1st Floor CS Study Lounge | 2nd Floor Quiet | 74.37 |
+| Friday | 1st Floor CS Study Lounge | 1st Floor Lobby | 80.11 |
+
+#### **Interpretation and Limitations**
+The results suggest that the 1st Floor CS Study Lounge is a consistently favorable option for students looking for available seating throughout the week. Since it had the highest mean availability on all five weekdays, its overall advantage is not limited to a particular day. Students may therefore consider it a strong option regardless of the weekday, although its availability is still subject to change.
+
+However, this analysis is based on a limited number of observations for each weekday, so the results may not represent longer-term availability patterns. Additionally, the dataset does not provide enough information to explain why the 1st Floor CS Study Lounge consistently has higher availability than the other locations. Factors such as the layout, surrounding activities, accessibility, or other environmental conditions may influence seat availability, but these factors were not examined in this analysis. Finally, weekday averages do not guarantee that the location will have the highest availability at every time of day or during every individual observation.
+
+### Questions the Data Could Not Resolve
+One question the data could not adequately resolve is why the 1st Floor CS Study Lounge consistently has higher mean seat availability than the other study locations. Although the analysis identified this location as having the highest mean availability across all five weekdays, the dataset does not provide enough information to explain the reasons behind this pattern.
+
+Several factors could potentially influence seat availability, such as the physical layout of each study space, the types of activities taking place nearby, seating arrangements, accessibility, and student preferences. While the dataset includes measurements such as occupancy, noise level, and traffic level, it does not capture all the environmental and behavioral factors that may influence how students choose and use these spaces. Additionally, the observational data does not establish causal relationships between these factors and seat availability.
+
+Further investigation could include collecting more detailed information about each study location, observing student usage patterns, and gathering feedback about students' study-space preferences. Collecting observations over a longer period would also help identify whether the patterns found in this analysis persist over time or change across different weeks or months. Furthermore, recording observations more frequently throughout the day, such as every hour instead of every two hours, could provide a more detailed understanding of how seat availability changes and capture fluctuations that may occur between the existing observation periods. These additional data could help explain why certain locations consistently have more available seating than others and provide a more comprehensive understanding of study-space usage.
+
+## 3. Document the Evolution of Your Project
+
+## 4. Development Process and Individual Contributions
 
 ### Technical Challenges
+### Notes
+* Challenge of selecting the temporal lines. It's still not totally fixed because users have to select the points on the line rather than any part of the line. Selecting anywhere but the points won't select the location. I tried to fix it by expanding the sensitivity(?) of the clickable point area (idk if that's actually right) but that wasn't a solution because I'd accidentally click other nearby points.
+* Maintaining consistent colors across validations
 
 ### Team Contributions
 For Assignment #1:
