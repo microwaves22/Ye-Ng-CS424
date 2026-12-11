@@ -90,13 +90,58 @@ The evaluation also showed that participants took longer to complete tasks with 
 
 ## 2. Investigate Your Data and Report Findings
 
-### Finding 1
+### Finding 1: Does Higher Seat Availability Correspond to More Consistent Availability Across Study Locations?
 
-### Finding 2
+#### Analytical Question
+Do study locations with higher average seat availability also provide more consistent availability, or do some locations experience substantial fluctuations despite having relatively high average availability?
+
+#### Analytical Process
+I used the Study Space Reliability Scatterplot with all weekdays selected to examine differences in seat availability and consistency across the six study locations. I hovered over each data point to collect its mean availability and standard deviation, then compared these measurements across locations. I also examined the locations' positions relative to the scatterplot's reference lines and quadrant labels to identify patterns between average availability and variability.
+
+#### Finding
+The results suggest that higher average seat availability does not necessarily correspond to greater variability, and that some locations offer a more dependable combination of availability and consistency than others.
+
+The 1st Floor CS Study Lounge provides the clearest example. It had the highest mean availability (71.84%) and the lowest standard deviation (14.02 percentage points), indicating that its relatively high availability was also consistent across the observations.
+
+However, the 1st Floor Sandella Cafe demonstrates that a moderate average availability does not necessarily mean availability is consistent. Although its mean availability was 56.16%, its standard deviation was 29.70 percentage points, indicating substantially greater fluctuations. Similarly, the 2nd Floor CS Study Lounge Quiet had both the lowest mean availability (40.41%) and highest standard deviation (31.73 percentage points).
+
+These comparisons show that study locations differ not only in how many seats are available on average, but also in how predictable that availability is. In particular, the 1st Floor CS Study Lounge stands out as a location that combines high availability with relatively low variability.
+
+#### Supporting Evidence
+![Reliability Scatterplot](Visualizations_4/reliability_scatterplot_4.png)
+
+| Study Location | Mean Availability (%) | Standard Deviation (percentage points) |
+|:---|---:|---:|
+| 1st Floor Sandella Cafe | 56.16 | 29.70 |
+| 1st Floor Lobby Area | 43.01 | 15.18 |
+| 1st Floor CS Study Lounge | **71.84** | **14.02** |
+| 2nd Floor CS Study Lounge Collaborative | 52.91 | 16.33 |
+| 2nd Floor CS Study Lounge Quiet | **40.41** | **31.73** |
+| 4th Floor Study Lounge | 57.53 | 15.86 |
+
+### **Key Comparisons**
+
+- **Highest availability and reliability:** The 1st Floor CS Study Lounge had the highest mean availability (71.84%) and lowest standard deviation (14.02), suggesting that it provided the most reliable seat availability among the six locations.
+- **Lowest availability and reliability:** The 2nd Floor CS Study Lounge Quiet had the lowest mean availability (40.41%) and highest standard deviation (31.73), indicating that it had both lower average availability and less reliable, more fluctuating seat availability.
+- **Moderate availability with lower reliability:** Sandella Cafe had a mean availability of 56.16%, but its standard deviation was 29.70. Despite having higher average availability than the Lobby Area and both 2nd Floor study lounges, its seat availability was considerably less consistent.
+- **Similar average availability but different reliability:** Sandella Cafe and the 4th Floor Study Lounge had relatively similar mean availability (56.16% and 57.53%, respectively), but their standard deviations differed substantially (29.70 and 15.86). This demonstrates that similar average availability does not necessarily translate to similar reliability.
+
+#### Interpretation and Limitations
+The results suggest that students may benefit from considering both average availability and consistency when choosing a study location. A location with relatively high average availability may still experience substantial fluctuations, making available seating less predictable.
+
+However, the analysis is descriptive and does not establish why availability differs between locations. Additionally, the observations cover a limited number of days and time periods, so the results may not represent longer-term patterns.
+
+### Finding 2: 
+
+
 
 ### Finding 3
 
-### Unresolved Question
+
+
+### Questions the Data Could Not Resolve
+
+
 
 ## 3. Document the Evolution of Your Project
 
