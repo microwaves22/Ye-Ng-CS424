@@ -200,6 +200,26 @@ Several factors could potentially influence seat availability, such as the physi
 Further investigation could include collecting more detailed information about each study location, observing student usage patterns, and gathering feedback about students' study-space preferences. Collecting observations over a longer period would also help identify whether the patterns found in this analysis persist over time or change across different weeks or months. Furthermore, recording observations more frequently throughout the day, such as every hour instead of every two hours, could provide a more detailed understanding of how seat availability changes and capture fluctuations that may occur between the existing observation periods. These additional data could help explain why certain locations consistently have more available seating than others and provide a more comprehensive understanding of study-space usage.
 
 ## 3. Document the Evolution of Your Project
+Along the process of our four assignments, our project narrowed from a broad question, "what makes a good study spot in the CDLRC", to a focused tool used for deciding where a student is most likely to find a seat, and when. Each part contributed to changed the next part. Pilot testing helped with simplifying what we recording, data preparation make it easy to compare location. The alternatives in assignment 2 introduced reliability as an attribute. Then, the evaluation in assignment 3 showed which interactions helped users and which got in the way. This section explain how each part of the project changed and why.
+
+### Project Timeline Overview
+| Stage | Questions | Data | Visualization Design | Cause of Change |
+|:---|:---|:---|:---|:---|
+| Assignment 1 | Four broad questions (availability, study quality, amenities, and study activites), refind after collection | 23 attributes across 14 locations, reduced to 8 attributes across 6 merged areas and 5 time slots | Hand sketches : radial clock, floor plans, calendar glyphs, circle matrix, heatmap, scatterplot | From pilot collection and the professor's feedback we revised it accordingly. Some important factors were due to limited time, duration it would take to collect data, and unneeded attributes. |
+| Assignment 2 | Reliability, noise vs. seating, occupancy patterns, high vs low. traffic | weather merged in; capacity, occupancy rate, availability rate, day of week, and traffic level derived. ALso, data-entry errors were corrected | Heatmap, reliability scatterplot, and ranked bar charts, refined with hover, quadrants, and consistent colors | Exploratory analysis of the transformed dataset contributed towards theses changes. |
+| Assignment 3 | Does temporal filtering improve reliability analysis? | Evaluation results from 12 participants | Static small multiples vs. interactive time drop down and hovering | Hypothesis-driven user study |
+| Assignment 4 | Reliability, daily availability patterns, weekday consistency, Same transformed data set, aggregated by location, time, and weekday in the dashboard | Coordinated Streamlit dashboard with linked selection and weekday filter | Assignment 3 evaluation results contributed towards these adjustments
+
+### Evolution of Questions and Data
+
+#### How the Domain Questions Evolved
+
+| Assignment 1 (Original) | Assignment 1 (Refined After Collection) | Assignment 2 | Role in Assignment 4 | 
+|:---|:---|:---|:---|
+| Around a certain time, where are the most available spaces to study? | Which locations are the most reliable for finding open seating? Which study spaces are the most reliable for finding available space? | Main question is findings 1 and 3 (reliability scatterplot and weekday filter) |
+| Which spaces provide the studying quality I want? | Which study spaces are best suited for focused, distraction-free studying? | Are the quietest study spaces also the hardest spaces to find a seat? | Explored in Assignment 2 (ranked bar charts), but was not added in the final dashboard |
+| Which study spaces best fit different study activities? | How does the popularity of different stuyd spaces change? | How do occupancy patterns vary across location, time of day, and day of week | Main question: Findings 2 and 3 (temporal line chart, weekday filter), reframed around availability |
+
 
 ## 4. Development Process and Individual Contributions
 
