@@ -1,4 +1,4 @@
-# Task 1: Visual Analytics Interface
+# Task 1: Build Your Final Visual Analytics Interface
 
 ## Setup & Running Instructions
 
@@ -6,8 +6,6 @@
 * **Data:** The dashboard uses `Data/transformed_study_data.csv`, located in the repository's `Data` folder.
 * **Application:** The Streamlit dashboard is implemented in `Assignment_4/app.py`.
 * **Installation & Execution:** Refer to [`Assignment_4/README.md`](Assignment_4/README.md) for detailed instructions on setting up the environment, installing dependencies, and running the dashboard locally.
-
-## 1. Build Your Final Visual Analytics Interface
 
 ### Multiple Visualizations
 
@@ -77,7 +75,7 @@ The evaluation also showed that participants took longer to complete tasks with 
 ![Temporal Availability Line Chart](Visualizations_4/temporal_line_chart_4.png)
 **Figure 10.** Assignment 4 Temporal Availability Line Chart showing mean seat availability across five time periods and is coordinated with another plot.
 
-## 2. Investigate Your Data and Report Findings
+# Task 2: Investigate Your Data and Report Findings
 
 ### Finding 1: Does Higher Seat Availability Correspond to More Consistent Availability Across Study Locations?
 
@@ -199,16 +197,57 @@ Several factors could potentially influence seat availability, such as the physi
 
 Further investigation could include collecting more detailed information about each study location, observing student usage patterns, and gathering feedback about students' study-space preferences. Collecting observations over a longer period would also help identify whether the patterns found in this analysis persist over time or change across different weeks or months. Furthermore, recording observations more frequently throughout the day, such as every hour instead of every two hours, could provide a more detailed understanding of how seat availability changes and capture fluctuations that may occur between the existing observation periods. These additional data could help explain why certain locations consistently have more available seating than others and provide a more comprehensive understanding of study-space usage.
 
-## 3. Document the Evolution of Your Project
+# Task 3: Document the Evolution of Your Project
 
 Mention somewhere how we incorporated a similar version of Exploratory Visualization #1 from Assignment 2 into the final system (AKA the temporal line chart part of the new system) to better support the scatterplot
 
-## 4. Development Process and Individual Contributions
+# Task 4: Development Process and Individual Contributions
 
 ### Technical Challenges
-### Notes
-* Challenge of selecting the temporal lines. It's still not totally fixed because users have to select the points on the line rather than any part of the line. Selecting anywhere but the points won't select the location. I tried to fix it by expanding the sensitivity(?) of the clickable point area (idk if that's actually right) but that wasn't a solution because I'd accidentally click other nearby points.
-* Maintaining consistent colors across validations
+
+### Challenge 1: Selecting Locations in the Temporal Line Chart
+**Problem:** One challenge involved selecting study locations in the temporal line chart. Users need to click directly on one of the five data points (markers) to select a location. Clicking elsewhere along the connecting line does not select that location. This made the interaction less intuitive because users might naturally expect to click anywhere on a line.
+
+**Why It Was Challenging:** The dashboard uses linked selection, meaning a location selected in one visualization should also be highlighted in the other. However, the temporal chart uses separate markers connected by lines, and its selection behavior is based on individual data points. Making selection easier without causing unintended selections of nearby points was difficult.
+
+**Approaches and Resolution:** I experimented with adjusting the chart's interaction settings to make selecting data points easier. In particular, I increased the click-distance setting to allow slightly more pointer movement while registering a click. However, this did not make the entire connecting line selectable. I also found that making the interaction more forgiving could increase the likelihood of accidentally selecting nearby points, especially when markers from different locations were close together. I ultimately retained point-based selection rather than introducing potentially inaccurate interactions. I also added instructions in the dashboard explaining that users should click a marker rather than the connecting line.
+
+**Remaining Limitation:** 
+Although increasing the click-distance setting made the interaction more forgiving, it did not allow users to select a location by clicking anywhere along its connecting line. Users must still click directly on one of the five markers to trigger linked selection. The dashboard instructions help communicate this requirement, but the selection behavior remains a limitation of the current implementation.
+
+**What I Learned:** This experience showed me that making an interactive chart easier to use involves balancing accessibility and selection accuracy. Increasing interaction sensitivity does not necessarily improve the user experience if it also increases the likelihood of unintended selections.
+
+**Supporting Evidence:**
+![Challenge 1 Pic 1](Visualizations_4/challenge_1_pic_1.png)
+The temporal visualization uses markers to represent the five individual time periods, with connecting lines showing changes in availability throughout the day. However, the chart's selection interaction is based on individual data points rather than the entire line. As a result, users must click directly on a marker to select a study location.
+
+![Challenge 1 Pic 2](Visualizations_4/challenge_1_pic_2.png)
+![Challenge 1 Pic 3](Visualizations_4/challenge_1_pic_3.png)
+I experimented with the chart's interaction settings, including adjusting its hover behavior and click-distance configuration, to make selecting data points easier. However, these settings did not make the entire connecting line selectable. Increasing the sensitivity also risked making it easier to select nearby points unintentionally. I therefore retained point-based selection rather than introducing potentially inaccurate interactions. A technical clarification: hoverdistance=30 controls hover proximity, while clickDistance=10 controls the maximum pointer movement allowed for an interaction to count as a click. Neither directly expands the clickable area around a marker. Your marker size of 8 controls its displayed size.
+
+![Challenge 1 Pic 4](Visualizations_4/challenge_1_pic_4.png)
+Since the selection limitation remained, I added instructions to the dashboard explaining how users should interact with the temporal chart. This does not eliminate the limitation, but it helps users understand that they must select one of the five markers rather than the connecting line.
+
+### Challenge 2: Maintaining Consistent Colors Across Visualizations
+**Problem:** Another challenge was maintaining consistent colors and location ordering across the two visualizations. Initially, the same study location could appear in different colors in the scatterplot and temporal line chart. For example, the 2nd Floor CS Study Lounge Quiet appeared in one color in the scatterplot but a different color in the temporal chart. Additionally, the study locations appeared in different orders in the legends of the two charts. This made it more difficult to identify and follow the same location when comparing the visualizations.
+
+**Why It Was Challenging:** The dashboard uses two separate Plotly charts, and relying on their default color assignments and category ordering did not guarantee consistency between them. Since both charts represent the same six study locations, differences in colors and legend ordering could cause confusion when interpreting the visualizations and following linked selections.
+
+**Approaches and Resolution:** To address these issues, I created an explicit color mapping that assigns a specific color to each study location. I applied the same mapping to both visualizations using Plotly's color_discrete_map parameter. I also defined a shared location_order and applied it to both charts through the category_orders parameter. This ensured that each location retained the same color and appeared in the same order across both visualizations.
+
+**What I Learned:** I learned that visual consistency across multiple charts should be explicitly controlled rather than relying on default chart behavior. Defining shared color mappings and category ordering makes it easier for users to recognize and follow the same categories across visualizations, reducing potential confusion when comparing information.
+
+**Supporting Evidence:**
+![Challenge 2 Scatterplot](Visualizations_4/challenge_line_chart_color.png)
+The original Study Space Reliability Scatterplot shows the initial color assignments and legend ordering before consistent mappings were implemented. The 1st Floor Sandella Cafe is selected to make its assigned color visible.
+
+![Challenge 2 Temporal Line Chart](Visualizations_4/challenge_scatterplot_color.png)
+The original Temporal Availability Line Chart shows the same selected study location. Comparing the two screenshots reveals that the location appeared in a different color and legend position across the visualizations, making it harder to follow the same location between charts.
+
+![Challenge 2 Pic 1](Visualizations_4/challenge_2_pic_1.png)
+![Challenge 2 Pic 2](Visualizations_4/challenge_2_pic_2.png)
+![Challenge 2 Pic 3](Visualizations_4/challenge_2_pic_3.png)
+To resolve both inconsistencies, I defined a shared location_colors dictionary that assigns a specific color to each study location and a consistent location_order that determines how locations appear in the charts. I then applied these settings to both visualizations using Plotly's color_discrete_map and category_orders parameters. This ensures that each study location maintains the same color and appears in the same legend order across both charts, making it easier for users to identify and compare locations.
 
 ### Team Contributions
 
@@ -252,7 +291,7 @@ Mention somewhere how we incorporated a similar version of Exploratory Visualiza
 - Task 5 (Wrote about 2 visualizations that could benefit from interactions)
 - Task 6 (Implemented interactions for 2 visualizations in iterations)
 
-#### Assignment 3
+### Assignment 3
 #### **Michelle**
 - Task 2 (Created the counterbalancing plan, evaluation variables & measurements, script & evaluation plan, set up 4 Google Forms, organized participants and handled scheduling, and conducted the pilot test)
 - Task 3 (Conducted the evaluation study and the write-up)
@@ -264,7 +303,7 @@ Mention somewhere how we incorporated a similar version of Exploratory Visualiza
 - Task 4 (Cleaned and prepared the evaluation data, created visualizations for analysis, analyzed the findings, and discussed the evaluation question & hypothesis)
 - Task 5 (Wrote the reflection and recommendations)
 
-#### Assignment 4
+### Assignment 4
 #### **Michelle**
 - Task 3 (Wrote about the evolution of the project)
 - Task 4 (Created the contributions)
@@ -273,11 +312,11 @@ Mention somewhere how we incorporated a similar version of Exploratory Visualiza
 #### **Elizabeth**
 - Task 1 (Coded the final system, created the set-up and code instructions, and provided details on its functionalities and improvements)
 - Task 2 (Wrote about 3 findings, analyzed the findings, and provided evidence)
-- Task 4 (Wrote the technical challenges, provided evidence of challenges, and revised the contributions)
+- Task 4 (Wrote about the 2 technical challenges, provided evidence of challenges, and revised the contributions)
 
 
 
-### Not sure what to do with these:
+### I'm not sure what to do with these:
 
 - Michelle added task details set up and headers 9/22
 - Michelle worked on task 1. description of what's desired to observe and why. and four initial domain questions
