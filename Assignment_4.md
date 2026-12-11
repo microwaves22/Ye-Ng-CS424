@@ -201,6 +201,8 @@ Further investigation could include collecting more detailed information about e
 
 ## 3. Document the Evolution of Your Project
 
+Mention somewhere how we incorporated a similar version of Exploratory Visualization #1 from Assignment 2 into the final system (AKA the temporal line chart part of the new system) to better support the scatterplot
+
 ## 4. Development Process and Individual Contributions
 
 ### Technical Challenges
@@ -209,71 +211,73 @@ Further investigation could include collecting more detailed information about e
 * Maintaining consistent colors across validations
 
 ### Team Contributions
-For Assignment #1:
-- contributed together for project idea
-- contributed together on project topic description, questions, attributes, 
-- michelle walked to each location and counted outlets and number of chairs, wrote down types of seatings on One Note
-- data collection was about 50/50 on Google Calendar https://calendar.google.com/calendar/u/0?cid=YjE2YTU3M2UyNDFhZTBmNTMzMTZkODcwYTdhYjYzZDBlMDYwMmFlOTk1NTNkOTZmNWZkMWNkNzM3MWQ1NGFjZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t
--both worked on post pilot data dictionary together.
-- both did pilot testing and contributed notes.
-- both met together with the professor to review topic and attributes.
-- both worked on final data dictionary
-- Elizabeth did task 6
-- Michelle did task 7 and the misc part
-- Michelle reformated summaries for task 5 visualizations and turned them into setences
-- Michelle created sketches (3) and refined sketch
-- Elizabeth did sketches (3) and refined sketch
-- Michelle did task 5 with summary 
-- Michelle wrote domain questions; Elizabeth revised them 
-- Michelled worked on task 3
-- Michelle worked on task 2
-- Elizabeth did task 1; initial data dictionary
-- Michelle worked on creating final dataset
-- Michelle created the google calendar for collecting data
-- Both filled out excel dataset
+
+### Assignment 1
+#### **Both (Pertains to Task 1)**
+- Brainstormed the project idea
+- Contributed together on project topic description, questions, and attributes
+- Planned, executed, and collected notes on the pilot test
+- Revised the post-pilot data dictionary
+- Met with the professor to review our topic and attributes
+- Created the final data dictionary
+- Splitted data collection roughly 50/50 on Google Calendar (https://calendar.google.com/calendar/u/0?cid=YjE2YTU3M2UyNDFhZTBmNTMzMTZkODcwYTdhYjYzZDBlMDYwMmFlOTk1NTNkOTZmNWZkMWNkNzM3MWQ1NGFjZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t)
+- Wrote about what the observe and why, four initial domain questions, and our proposed data collection process
+
+#### **Michelle**
+- Walked to each location and counted the number of chairs and collected information on the types of seatings
+- Task 2 (Wrote about the pilot and data collection findings)
+- Task 3 (Described the actual data collection process, limitaions & bias, abstraction & reflection process and initial domain questions)
+- Task 5 (Created and described 3 sketches)
+- Task 7 (Wrote about the collaboration process)
+
+#### **Elizabeth**
+- Task 2 (Revised the pilot and data collection findings)
+- Task 3 (Revised the domain questions)
+- Task 4 (Created 4 task abstractions)
+- Task 5 (Created and described 3 sketches)
+- Task 6 (Summarized the group's designs)
+
+### Assignment 2
+#### **Michelle**
+- Task 3 (Revised some paragraphs)
+- Task 4 (Implemented 1 visualization and described it)
+- Task 5 (Wrote about 1 visualization that could benefit from interactions)
+- Task 7 (Wrote about our current design)
+
+#### **Elizabeth**
+- Task 1 (Created improved questions)
+- Task 2 (Cleaned and prepared the data)
+- Task 3 (Created 4 exploratory visualizations and described their purposes)
+- Task 4 (Implemented 2 visualizations and described them)
+- Task 5 (Wrote about 2 visualizations that could benefit from interactions)
+- Task 6 (Implemented interactions for 2 visualizations in iterations)
+
+#### Assignment 3
+#### **Michelle**
+- Task 2 (Created the counterbalancing plan, evaluation variables & measurements, script & evaluation plan, set up 4 Google Forms, organized participants and handled scheduling, and conducted the pilot test)
+- Task 3 (Conducted the evaluation study and the write-up)
+
+#### **Elizabeth**
+- Task 1 (Implemented the static and interactive visualizations and created the write-up)
+- Task 2 (Created the evaluation question, hypothesis, analytical task set and answers, evaluation variables & measurements, revised the script and evaluation plan)
+- Task 3 (Revised the pilot evaluation summary)
+- Task 4 (Cleaned and prepared the evaluation data, created visualizations for analysis, analyzed the findings, and discussed the evaluation question & hypothesis)
+- Task 5 (Wrote the reflection and recommendations)
+
+#### Assignment 4
+#### **Michelle**
+- Task 3 (Wrote about the evolution of the project)
+- Task 4 (Created the contributions)
+- Extra Credit
+
+#### **Elizabeth**
+- Task 1 (Coded the final system, created the set-up and code instructions, and provided details on its functionalities and improvements)
+- Task 2 (Wrote about 3 findings, analyzed the findings, and provided evidence)
+- Task 4 (Wrote the technical challenges, provided evidence of challenges, and revised the contributions)
 
 
-Assignment #2
-- Michelle embeded each visual picture to match its description on task 3
-- Michelle finished revising task 3
-- Michelle finished visualization 1 of task 4
-- Michelle did task 5 interaction and views
-- Michelle did task 7
-- Elizabeth did task 6
-- Michelle worked on exploratory plots for task 3
-- Elizabeth modified Michelle's descriptions and revised the plot 2.
-- Elizabeth added the new data.
-- Elizabeth did task1 with the four updated questions
-- Elizabeth did task 2: cleaning and transofrming the data
-- Elizabeth created a exploratory visualization and description
 
-Assignment #3
-- Elizabeth worked on taking the data Michelle collected
-- Elizabeth did the task 4 analysis and made two viualizations
-- Michelle set up the four Google Forms for collecting data
-- Michelle ran pilot studies and the adjustments needed.
-- Elizabeth reviewd the questions
-- Michelle worked on task 3  and created te questions 
-- Michelle worked on the script
-- Elizabeth revised the script
-- Elizabeth worked on the plots.
-- Elizabeth worked on task 1
-- Elizabeth worked on design for task 2
-- Michelle set up id's and meeting times for the studies
-- Michelle collected data from all participants
-- Michelle attempted to work on Curio
-
-Assignmnet #4
-- Elizabeth task 1
-- Michelle extra credit + clustering code
-- Elizabeth connects that with curio code 
-- Elizabeth write installation instructions 
-- Michelle does task two and the third finding and unresolved question
-- Michelle does project evolution and timeline
-- Michelle writes challenges and problems faced
-- Michelle does contributions
-- Elizabeth does contributions
-- Elizabeth does 2 data findings and a technical problem. 
+### Not sure what to do with these:
 
 - Michelle added task details set up and headers 9/22
 - Michelle worked on task 1. description of what's desired to observe and why. and four initial domain questions
