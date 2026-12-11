@@ -218,19 +218,20 @@ Although increasing the click-distance setting made the interaction more forgivi
 **What I Learned:** This experience showed me that making an interactive chart easier to use involves balancing accessibility and selection accuracy. Increasing interaction sensitivity does not necessarily improve the user experience if it also increases the likelihood of unintended selections.
 
 **Supporting Evidence:**
-![Challenge 1 Pic 1](Visualizations_4/challenge_1_pic_1.png)
 
 The temporal visualization uses markers to represent the five individual time periods, with connecting lines showing changes in availability throughout the day. However, the chart's selection interaction is based on individual data points rather than the entire line. As a result, users must click directly on a marker to select a study location.
+
+![Challenge 1 Pic 1](Visualizations_4/challenge_1_pic_1.png)
+
+I experimented with the chart's interaction settings, including adjusting its hover behavior and click-distance configuration, to make selecting data points easier. However, these settings did not make the entire connecting line selectable. Increasing the sensitivity also risked making it easier to select nearby points unintentionally. I therefore retained point-based selection rather than introducing potentially inaccurate interactions. A technical clarification: hoverdistance=30 controls hover proximity, while clickDistance=10 controls the maximum pointer movement allowed for an interaction to count as a click. Neither directly expands the clickable area around a marker. Your marker size of 8 controls its displayed size.
 
 ![Challenge 1 Pic 2](Visualizations_4/challenge_1_pic_2.png)
 
 ![Challenge 1 Pic 3](Visualizations_4/challenge_1_pic_3.png)
 
-I experimented with the chart's interaction settings, including adjusting its hover behavior and click-distance configuration, to make selecting data points easier. However, these settings did not make the entire connecting line selectable. Increasing the sensitivity also risked making it easier to select nearby points unintentionally. I therefore retained point-based selection rather than introducing potentially inaccurate interactions. A technical clarification: hoverdistance=30 controls hover proximity, while clickDistance=10 controls the maximum pointer movement allowed for an interaction to count as a click. Neither directly expands the clickable area around a marker. Your marker size of 8 controls its displayed size.
+Since the selection limitation remained, I added instructions to the dashboard explaining how users should interact with the temporal chart. This does not eliminate the limitation, but it helps users understand that they must select one of the five markers rather than the connecting line.
 
 ![Challenge 1 Pic 4](Visualizations_4/challenge_1_pic_4.png)
-
-Since the selection limitation remained, I added instructions to the dashboard explaining how users should interact with the temporal chart. This does not eliminate the limitation, but it helps users understand that they must select one of the five markers rather than the connecting line.
 
 ### Challenge 2: Maintaining Consistent Colors Across Visualizations
 **Problem:** Another challenge was maintaining consistent colors and location ordering across the two visualizations. Initially, the same study location could appear in different colors in the scatterplot and temporal line chart. For example, the 2nd Floor CS Study Lounge Quiet appeared in one color in the scatterplot but a different color in the temporal chart. Additionally, the study locations appeared in different orders in the legends of the two charts. This made it more difficult to identify and follow the same location when comparing the visualizations.
