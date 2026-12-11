@@ -242,6 +242,7 @@ Since the selection limitation remained, I added instructions to the dashboard e
 **What I Learned:** I learned that visual consistency across multiple charts should be explicitly controlled rather than relying on default chart behavior. Defining shared color mappings and category ordering makes it easier for users to recognize and follow the same categories across visualizations, reducing potential confusion when comparing information.
 
 **Supporting Evidence:**
+
 ![Challenge 2 Scatterplot](Visualizations_4/challenge_line_chart_color.png)
 
 The original Study Space Reliability Scatterplot shows the initial color assignments and legend ordering before consistent mappings were implemented. The 1st Floor Sandella Cafe is selected to make its assigned color visible.
