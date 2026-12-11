@@ -204,6 +204,9 @@ Further investigation could include collecting more detailed information about e
 ## 4. Development Process and Individual Contributions
 
 ### Technical Challenges
+### Notes
+* Challenge of selecting the temporal lines. It's still not totally fixed because users have to select the points on the line rather than any part of the line. Selecting anywhere but the points won't select the location. I tried to fix it by expanding the sensitivity(?) of the clickable point area (idk if that's actually right) but that wasn't a solution because I'd accidentally click other nearby points.
+* Maintaining consistent colors across validations
 
 ### Team Contributions
 
