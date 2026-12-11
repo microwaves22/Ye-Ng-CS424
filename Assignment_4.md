@@ -243,21 +243,21 @@ Since the selection limitation remained, I added instructions to the dashboard e
 
 **Supporting Evidence:**
 
+The original Study Space Reliability Scatterplot shows the initial color assignments and legend ordering before consistent mappings were implemented. The 1st Floor Sandella Cafe is selected to make its assigned color visible.
+
 ![Challenge 2 Scatterplot](Visualizations_4/challenge_line_chart_color.png)
 
-The original Study Space Reliability Scatterplot shows the initial color assignments and legend ordering before consistent mappings were implemented. The 1st Floor Sandella Cafe is selected to make its assigned color visible.
+The original Temporal Availability Line Chart shows the same selected study location. Comparing the two screenshots reveals that the location appeared in a different color and legend position across the visualizations, making it harder to follow the same location between charts.
 
 ![Challenge 2 Temporal Line Chart](Visualizations_4/challenge_scatterplot_color.png)
 
-The original Temporal Availability Line Chart shows the same selected study location. Comparing the two screenshots reveals that the location appeared in a different color and legend position across the visualizations, making it harder to follow the same location between charts.
+To resolve both inconsistencies, I defined a shared location_colors dictionary that assigns a specific color to each study location and a consistent location_order that determines how locations appear in the charts. I then applied these settings to both visualizations using Plotly's color_discrete_map and category_orders parameters. This ensures that each study location maintains the same color and appears in the same legend order across both charts, making it easier for users to identify and compare locations.
 
 ![Challenge 2 Pic 1](Visualizations_4/challenge_2_pic_1.png)
 
 ![Challenge 2 Pic 2](Visualizations_4/challenge_2_pic_2.png)
 
 ![Challenge 2 Pic 3](Visualizations_4/challenge_2_pic_3.png)
-
-To resolve both inconsistencies, I defined a shared location_colors dictionary that assigns a specific color to each study location and a consistent location_order that determines how locations appear in the charts. I then applied these settings to both visualizations using Plotly's color_discrete_map and category_orders parameters. This ensures that each study location maintains the same color and appears in the same legend order across both charts, making it easier for users to identify and compare locations.
 
 ## Team Contributions
 
