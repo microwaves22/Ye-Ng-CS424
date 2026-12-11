@@ -81,13 +81,13 @@ The evaluation also showed that participants took longer to complete tasks with 
 
 ### Finding 1: Does Higher Seat Availability Correspond to More Consistent Availability Across Study Locations?
 
-#### Analytical Question
+#### **Analytical Question**
 Do study locations with higher average seat availability also provide more consistent availability, or do some locations experience substantial fluctuations despite having relatively high average availability?
 
-#### Analytical Process
+#### **Analytical Process**
 I used the Study Space Reliability Scatterplot with all weekdays selected to examine differences in seat availability and consistency across the six study locations. I hovered over each data point to collect its mean availability and standard deviation, then compared these measurements across locations. I also examined the locations' positions relative to the scatterplot's reference lines and quadrant labels to identify patterns between average availability and variability.
 
-#### Finding
+#### **Finding**
 The results suggest that higher average seat availability does not necessarily correspond to greater variability, and that some locations offer a more dependable combination of availability and consistency than others.
 
 The 1st Floor CS Study Lounge provides the clearest example. It had the highest mean availability (71.84%) and the lowest standard deviation (14.02 percentage points), indicating that its relatively high availability was also consistent across the observations.
@@ -96,7 +96,7 @@ However, the 1st Floor Sandella Cafe demonstrates that a moderate average availa
 
 These comparisons show that study locations differ not only in how many seats are available on average, but also in how predictable that availability is. In particular, the 1st Floor CS Study Lounge stands out as a location that combines high availability with relatively low variability.
 
-#### Supporting Evidence
+#### **Supporting Evidence**
 ![Reliability Scatterplot](Visualizations_4/reliability_scatterplot_4.png)
 **Figure 11.** Study Space Reliability Scatterplot showing mean seat availability and variability across the six study locations.
 
@@ -109,27 +109,27 @@ These comparisons show that study locations differ not only in how many seats ar
 | 2nd Floor CS Study Lounge Quiet | **40.41** | **31.73** |
 | 4th Floor Study Lounge | 57.53 | 15.86 |
 
-### **Key Comparisons**
+#### **Key Comparisons**
 
 - **Highest availability and reliability:** The 1st Floor CS Study Lounge had the highest mean availability (71.84%) and lowest standard deviation (14.02), suggesting that it provided the most reliable seat availability among the six locations.
 - **Lowest availability and reliability:** The 2nd Floor CS Study Lounge Quiet had the lowest mean availability (40.41%) and highest standard deviation (31.73), indicating that it had both lower average availability and less reliable, more fluctuating seat availability.
 - **Moderate availability with lower reliability:** Sandella Cafe had a mean availability of 56.16%, but its standard deviation was 29.70. Despite having higher average availability than the Lobby Area and both 2nd Floor study lounges, its seat availability was considerably less consistent.
 - **Similar average availability but different reliability:** Sandella Cafe and the 4th Floor Study Lounge had relatively similar mean availability (56.16% and 57.53%, respectively), but their standard deviations differed substantially (29.70 and 15.86). This demonstrates that similar average availability does not necessarily translate to similar reliability.
 
-#### Interpretation and Limitations
+#### **Interpretation and Limitations**
 The results suggest that students may benefit from considering both average availability and consistency when choosing a study location. A location with relatively high average availability may still experience substantial fluctuations, making available seating less predictable.
 
 However, the analysis is descriptive and does not establish why availability differs between locations. Additionally, the observations cover a limited number of days and time periods, so the results may not represent longer-term patterns.
 
 ### Finding 2: How Does Seat Availability Change Throughout the Day Across Study Locations?
 
-#### Analytical Question
+#### **Analytical Question**
 How does seat availability change throughout the day at each study location, and which locations experience the greatest changes?
 
-#### Analytical Process
+#### **Analytical Process**
 I used the Temporal Availability Line Chart with all weekdays selected to examine how mean seat availability changes throughout the day across the six study locations. I selected individual data points to highlight each location's line, making it easier to distinguish and follow its availability pattern across the five time periods (9 AM, 11 AM, 1 PM, 3 PM, and 5 PM). I hovered over the data points to collect the mean availability values and compared each location's highest and lowest values to measure the magnitude of its daily fluctuations. I also referred to the Study Space Reliability Scatterplot to compare these daily patterns with each location's overall availability variability.
 
-#### Finding
+#### **Finding**
 The results reveal two important patterns in seat availability throughout the day. First, all six study locations experience their lowest mean availability at 1 PM, followed by an increase later in the afternoon. Second, the magnitude of these changes varies considerably across locations, with some experiencing much larger fluctuations than others.
 
 The 2nd Floor CS Study Lounge Quiet experiences the greatest daily fluctuations. Its mean availability drops from 70.53% at 9 AM to just 9.10% at 1 PM, a decrease of 61.43 percentage points, before recovering to 73.31% by 5 PM. Sandella Cafe follows a similar pattern, with availability decreasing from 80.01% at 9 AM to 26.19% at 1 PM, a decrease of 53.82 percentage points, before increasing to 85.93% by 5 PM. These results demonstrate that both locations experience substantial midday decreases followed by strong recoveries later in the day.
@@ -138,7 +138,7 @@ In contrast, the 1st Floor CS Study Lounge maintains the highest availability du
 
 Overall, seat availability generally decreases from the morning toward 1 PM and then increases again by 5 PM across all six locations. The 2nd Floor CS Study Lounge Quiet and Sandella Cafe experience the greatest daily changes, while the 1st Floor CS Study Lounge experiences the smallest changes and maintains the highest midday availability. Therefore, although the locations share a similar daily availability pattern, the extent of their fluctuations differs substantially.
 
-#### Supporting Evidence
+#### **Supporting Evidence**
 ![Temporal Availability Line Chart](Visualizations_4/temporal_line_chart_4.png)
 **Figure 12.** Temporal Availability Line Chart showing mean seat availability across five time periods for the six study locations.
 
@@ -153,27 +153,27 @@ The following table summarizes the highest and lowest mean availability for each
 | 2nd Floor Quiet | 73.31 | 9.10 | **64.21** |
 | 4th Floor Study Lounge | 71.41 | 42.23 | 29.18 |
 
-#### Interpretation and Limitations
+#### **Interpretation and Limitations**
 The results suggest that the time of day is an important consideration when choosing a study location. Since all six locations experience their lowest mean availability at 1 PM, students looking for available seating around midday may benefit from considering locations with higher availability during that period, such as the 1st Floor CS Study Lounge. In contrast, locations such as the 2nd Floor Quiet Study Lounge and Sandella Cafe may be less dependable during midday due to their larger fluctuations in availability.
 
 However, this analysis is based on average availability across the observed weekdays and time periods. These averages may not reflect the availability on every individual day, and the results do not establish why availability decreases around midday. Additionally, observations were collected at only five time periods per day, so changes occurring between those periods are not captured. The patterns identified may also differ outside the days and times included in the dataset.
 
 ### Finding 3: Do the Most Reliable Study Locations Remain Consistent Across Weekdays?
 
-#### Analytical Question
+#### **Analytical Question**
 Do the study locations with the highest overall seat availability also maintain their advantage across individual weekdays, or does the best location for finding available seating depend on the day of the week?
 
-#### Analytical Process
+#### **Analytical Process**
 I used the weekday filter to examine seat availability separately for each of the five weekdays. For each day, I hovered over the data points in the Study Space Reliability Scatterplot to view the mean availability for each location. I used the x-axis to compare mean availability and identify the locations with the highest and lowest values. I also referred to the quadrant labels to help interpret the locations' overall availability. Particular attention was given to the 1st Floor CS Study Lounge, which had the highest overall mean availability in the full dataset, to determine whether it maintained its advantage across individual weekdays. I recorded its mean availability for each day to compare how it changed throughout the week.
 
-#### Finding
+#### **Finding**
 The results show that the 1st Floor CS Study Lounge consistently maintains the highest mean seat availability across all five weekdays. Its mean availability was 69.43% on Monday, 69.22% on Tuesday, 66.09% on Wednesday, 74.37% on Thursday, and 80.11% on Friday. This indicates that its strong overall availability is not limited to a particular weekday, making it a consistently favorable study location throughout the observed week.
 
 Although the 1st Floor CS Study Lounge remained the highest-availability location each day, its mean availability varied throughout the week. Availability was relatively similar from Monday through Wednesday before increasing on Thursday and reaching its highest level on Friday. This suggests that while the location consistently performs well compared with the other study spaces, the amount of available seating still changes depending on the weekday.
 
 The lowest-availability location was also relatively consistent. The 2nd Floor CS Study Lounge Quiet had the lowest mean availability from Monday through Thursday, while the 1st Floor Lobby Area had the lowest mean availability on Friday. Overall, these results suggest that the 1st Floor CS Study Lounge maintains its advantage across weekdays, whereas the location with the least available seating can vary.
 
-#### Supporting Evidence
+#### **Supporting Evidence**
 ![Weekly Filter on Scatterplot](Visualizations_4/friday_scatterplot_4.png)
 **Figure 13.** Study Space Reliability Scatterplot filtered to Friday, showing mean seat availability and variability across the six study locations.
 
@@ -187,7 +187,7 @@ The following table summarizes the locations with the highest and lowest mean av
 | Thursday | 1st Floor CS Study Lounge | 2nd Floor Quiet | 74.37 |
 | Friday | 1st Floor CS Study Lounge | 1st Floor Lobby | 80.11 |
 
-#### Interpretation and Limitations
+#### **Interpretation and Limitations**
 The results suggest that the 1st Floor CS Study Lounge is a consistently favorable option for students looking for available seating throughout the week. Since it had the highest mean availability on all five weekdays, its overall advantage is not limited to a particular day. Students may therefore consider it a strong option regardless of the weekday, although its availability is still subject to change.
 
 However, this analysis is based on a limited number of observations for each weekday, so the results may not represent longer-term availability patterns. Additionally, the dataset does not provide enough information to explain why the 1st Floor CS Study Lounge consistently has higher availability than the other locations. Factors such as the layout, surrounding activities, accessibility, or other environmental conditions may influence seat availability, but these factors were not examined in this analysis. Finally, weekday averages do not guarantee that the location will have the highest availability at every time of day or during every individual observation.
