@@ -1,16 +1,5 @@
 # Task 1: Visual Analytics Interface
 
-
-
-## DELETE THIS LATER: The plan for splitting the work
-* Task 1 - Elizabeth
-* Task 2 - Elizabeth & Michelle
-* Task 3 - Elizabeth & Michelle
-* Task 4 - Elizabeth & Michelle
-* Extra Credit - Michelle
-
-
-
 ## Setup & Running Instructions
 
 * **Prerequisites:** Python 3 and pip.
@@ -131,9 +120,41 @@ The results suggest that students may benefit from considering both average avai
 
 However, the analysis is descriptive and does not establish why availability differs between locations. Additionally, the observations cover a limited number of days and time periods, so the results may not represent longer-term patterns.
 
-### Finding 2: 
+### Finding 2: How Does Seat Availability Change Throughout the Day Across Study Locations?
 
+#### Analytical Question
+How does seat availability change throughout the day at each study location, and which locations experience the greatest changes?
 
+#### Analytical Process
+I used the Temporal Availability Line Chart with all weekdays selected to examine how mean seat availability changes throughout the day across the six study locations. I selected individual data points to highlight each location's line, making it easier to distinguish and follow its availability pattern across the five time periods (9 AM, 11 AM, 1 PM, 3 PM, and 5 PM). I hovered over the data points to collect the mean availability values and compared each location's highest and lowest values to measure the magnitude of its daily fluctuations. I also referred to the Study Space Reliability Scatterplot to compare these daily patterns with each location's overall availability variability.
+
+#### Finding
+The results reveal two important patterns in seat availability throughout the day. First, all six study locations experience their lowest mean availability at 1 PM, followed by an increase later in the afternoon. Second, the magnitude of these changes varies considerably across locations, with some experiencing much larger fluctuations than others.
+
+The 2nd Floor CS Study Lounge Quiet experiences the greatest daily fluctuations. Its mean availability drops from 70.53% at 9 AM to just 9.10% at 1 PM, a decrease of 61.43 percentage points, before recovering to 73.31% by 5 PM. Sandella Cafe follows a similar pattern, with availability decreasing from 80.01% at 9 AM to 26.19% at 1 PM, a decrease of 53.82 percentage points, before increasing to 85.93% by 5 PM. These results demonstrate that both locations experience substantial midday decreases followed by strong recoveries later in the day.
+
+In contrast, the 1st Floor CS Study Lounge maintains the highest availability during the midday period, with 56.63% mean availability at 1 PM. It also experiences the smallest overall daily range at 28.85 percentage points, compared with 64.21 percentage points at the 2nd Floor Quiet Study Lounge and 59.74 percentage points at Sandella Cafe. This indicates that the 1st Floor CS Study Lounge maintains more consistent availability throughout the day.
+
+Overall, seat availability generally decreases from the morning toward 1 PM and then increases again by 5 PM across all six locations. The 2nd Floor CS Study Lounge Quiet and Sandella Cafe experience the greatest daily changes, while the 1st Floor CS Study Lounge experiences the smallest changes and maintains the highest midday availability. Therefore, although the locations share a similar daily availability pattern, the extent of their fluctuations differs substantially.
+
+#### Supporting Evidence
+![Temporal Availability Line Chart](Visualizations_4/temporal_line_chart_4.png)
+
+The following table summarizes the highest and lowest mean availability for each location across the five time periods. The daily range is calculated as the difference between the highest and lowest mean availability.
+
+| Study Location | Highest Availability (%) | Lowest Availability (%) | Daily Range (percentage points) |
+|:---|---:|---:|---:|
+| Sandella Cafe | 85.93 | 26.19 | **59.74** |
+| Lobby Area | 63.11 | 29.87 | 33.24 |
+| 1st Floor CS Study Lounge | 85.48 | 56.63 | **28.85** |
+| 2nd Floor Collaborative | 69.61 | 39.17 | 30.44 |
+| 2nd Floor Quiet | 73.31 | 9.10 | **64.21** |
+| 4th Floor Study Lounge | 71.41 | 42.23 | 29.18 |
+
+#### Interpretation and Limitations
+The results suggest that the time of day is an important consideration when choosing a study location. Since all six locations experience their lowest mean availability at 1 PM, students looking for available seating around midday may benefit from considering locations with higher availability during that period, such as the 1st Floor CS Study Lounge. In contrast, locations such as the 2nd Floor Quiet Study Lounge and Sandella Cafe may be less dependable during midday due to their larger fluctuations in availability.
+
+However, this analysis is based on average availability across the observed weekdays and time periods. These averages may not reflect the availability on every individual day, and the results do not establish why availability decreases around midday. Additionally, observations were collected at only five time periods per day, so changes occurring between those periods are not captured. The patterns identified may also differ outside the days and times included in the dataset.
 
 ### Finding 3
 
