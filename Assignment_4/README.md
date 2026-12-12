@@ -53,6 +53,8 @@ cd Ye-Ng-CS424/Assignment_4
 python3 -m venv .venv
 ```
 
+<!-- if this doesn't work then do python -m venv .venv -->
+
 ### 4. Activate the Virtual Environment
 
 For macOS/Linux:
@@ -66,6 +68,7 @@ For Windows:
 ```bash
 .venv\Scripts\activate
 ```
+<!-- activated with .\.venv\Scripts\Activate.ps1 -->
 
 ### 5. Install Dependencies
 

@@ -198,6 +198,124 @@ Several factors could potentially influence seat availability, such as the physi
 Further investigation could include collecting more detailed information about each study location, observing student usage patterns, and gathering feedback about students' study-space preferences. Collecting observations over a longer period would also help identify whether the patterns found in this analysis persist over time or change across different weeks or months. Furthermore, recording observations more frequently throughout the day, such as every hour instead of every two hours, could provide a more detailed understanding of how seat availability changes and capture fluctuations that may occur between the existing observation periods. These additional data could help explain why certain locations consistently have more available seating than others and provide a more comprehensive understanding of study-space usage.
 
 # Task 3: Document the Evolution of Your Project
+Along the process of our four assignments, our project narrowed from a broad question, "what makes a good study spot in the CDLRC", to a focused tool used for deciding where a student is most likely to find a seat, and when. Each part contributed to changed the next part. Pilot testing helped with simplifying what we recording, data preparation make it easy to compare location. The alternatives in assignment 2 introduced reliability as an attribute. Then, the evaluation in assignment 3 showed which interactions helped users and which got in the way. This section explain how each part of the project changed and why.
+
+### Project Timeline Overview
+| Stage | Questions | Data | Visualization Design | Cause of Change |
+|:---|:---|:---|:---|:---|
+| Assignment 1 | Four broad questions (availability, study quality, amenities, and study activites), refind after collection | 23 attributes across 14 locations, reduced to 8 attributes across 6 merged areas and 5 time slots | Hand sketches : radial clock, floor plans, calendar glyphs, circle matrix, heatmap, scatterplot | From pilot collection and the professor's feedback we revised it accordingly. Some important factors were due to limited time, duration it would take to collect data, and unneeded attributes. |
+| Assignment 2 | Reliability, noise vs. seating, occupancy patterns, high vs low. traffic | weather merged in; capacity, occupancy rate, availability rate, day of week, and traffic level derived. ALso, data-entry errors were corrected | Heatmap, reliability scatterplot, and ranked bar charts, refined with hover, quadrants, and consistent colors | Exploratory analysis of the transformed dataset contributed towards theses changes. |
+| Assignment 3 | Does temporal filtering improve reliability analysis? | Evaluation results from 12 participants | Static small multiples vs. interactive time drop down and hovering | Hypothesis-driven user study |
+| Assignment 4 | Reliability, daily availability patterns, weekday consistency, Same transformed data set, aggregated by location, time, and weekday in the dashboard | Coordinated Streamlit dashboard with linked selection and weekday filter | Assignment 3 evaluation results contributed towards these adjustments
+
+Assignment 1: questions were shaped by what we could record.
+We wrote the original questions before collecting any data, and two of them were dependent on information we later stopped recording. The amentities question relied on attributes like nearby outlets, window access, and detialed seating types, which the pilot and professor feedback showed were too granular to record consistenly. We replaced it with a weather question because weather condition and temperature were still being collected. We also rewrote "studying quality" as "focused, distraction-free studying" so that it could be answered with measurable attributes (noise level and occupancy) instead of a personal judgment.
+
+Assignment 2: questions were shaped by what the data could answer
+Once we started exploring, we changed the questions again to match the attributes that actually supported analysis. The weather question became a comparison of high-traffic and low-traffic spaces, using a traffic level attribute we derived during data preparation. The distraction-free question also became a more testable relationship between noise and seat availability. The popularity question changed and included day of week once we derived that attribute from the data.
+
+Assignment 4: a more specific final focus
+The final dashboard centers on two questions: which locations are reliable for finding a seat, and how availability changes across times of day and weekdays. Our main visualization had been built, refind, and evaluated around these questions in Assignments 2 and 3. They're also the question that a student can act on more directly when choosing hwere to go. The noise and traffic questinos contribute to our understanding of the spaces in assignment 2, but the final dashboard doesn't use them.
+
+### Evolution of Questions and Data
+
+#### How the Domain Questions Evolved
+
+| Assignment 1 (Original) | Assignment 1 (Refined After Collection) | Assignment 2 | Role in Assignment 4 | 
+|:---|:---|:---|:---|
+| Around a certain time, where are the most available spaces to study? | Which locations are the most reliable for finding open seating? Which study spaces are the most reliable for finding available space? | Main question is findings 1 and 3 (reliability scatterplot and weekday filter) |
+| Which spaces provide the studying quality I want? | Which study spaces are best suited for focused, distraction-free studying? | Are the quietest study spaces also the hardest spaces to find a seat? | Explored in Assignment 2 (ranked bar charts), but was not added in the final dashboard |
+| Which study spaces best fit different study activities? | How does the popularity of different stuyd spaces change? | How do occupancy patterns vary across location, time of day, and day of week | Main question: Findings 2 and 3 (temporal line chart, weekday filter), reframed around availability |
+
+#### How the Data Evolved
+
+Our initial data collection plan used 23 attributes, 14 locations, and hourly visits from 9AM to 6PM over five weekdays. The pilot collection on September 17, 2026 showed that this plan wasn’t workable. Covering every designated study spot on Floors 1 to 5 took one person about 30 minutes, and several attributes couldn’t be recorded consistently by both people collecting. Our professor also advised us to collect more observations and record fewer attributes. So we made the following revisions:
+
+| Pilot Problem | Revision | Effect on the Data | 
+|:---|:---|:---|
+| We initially set location IDs for each location and having to cross-reference location IDs slowed down the collection process because we also wrote the IDs on a separate sheet | Instead we wrote location descriptions directly on the same collection sheet | This allowed faster collection with fewer errors of the wrong location ID |
+| Students moved chairs between tables and areas | We merged adjacent areas into larger study area| Counts stayed stable unless chairs left a study area completely |
+| Detailed seating types were hard to standardize | We replaced them with people count and open seating count | 23 attributes were reduced to 8 |
+| Bookable study rooms, office hour areas, and floors three and five added little value | We removed them from the study due to the study rooms needing to be booked and only accessible to Computer Science students, the office hour areas being for the corresponding classes, and lastly the third and fifth floor had only one small study area | 14 locations were reduced to 6 open/shared zones |
+| Hourly collection didn't fit into our schedules | We collected every other hour over more weeks | 5 fixed time slots (9AM, 11AM, 1PM, 3PM, 5PM) |
+
+We also set observation rules to keep the collections consistent: chairs holding belongings counted as occupied unless there was an owner next to it, and couch capacity was based on the circles and stitched seat segments. These rules helped us produce consistent findings.
+
+In assignment 2, we prepared the data in Pandas. We merged the weather and study data on date and time, then we derived the capacity, occupancy rate, availability rate, day of week, and traffic level. Checking capacity's summary statistics showed that there was an unusually high maximum for the 1st Floor CS Study Lonuge. We looked into it and fixed the data-entry typos. We also removed observations taken outside of the five final time slots and saved the result as `transformed_study_data.csv`.
+
+The most notable of these transformations was availability rate. Raw open-seat counts can't be compared across areas of very different sizes. For example, ten open seats in a small area is different than ten open seats in a large hallway area. We divided open seats by capacity and put every location on the same 0-100% scale. This made the reliability scatterplot possible, because carping mean availability and its standard deviation across locations only makes sense with a common scale. Every chart in the final dashboard is built on this rate: `app.py` groups it by location (mean, standard deviation, and count) for the scatterplot, and by location and time for the line chart. Similarly, the day_of_week attribute we derived for the assignment 2 heatmap later became the basis for the assignment 4 weekday filter.
+
+### Evolution of Visual Design
+
+#### Assignment 1: Sketching a Wide Variety of Encodings
+Before we had full data, our sketches looked at a wide range of forms: a radial clock for noise, floor plans with segmented bars and dot charts, calendar glphs for weather, a circle-xize matrix on floor plans, a heatmap, and scatterplot
+
+[Radial Clock Noise Sketch](Visualizations_1/Average_dB_pie_colors.jpeg)
+**Figure 14.** Assignment 1 radial clock sketch encoding average noise level by time of day for a single study space.
+ 
+![Floor Plan Occupancy Sketch](Visualizations_1/Occupancy_and_Temporal_Data.jpeg)
+**Figure 15.** Assignment 1 floor plan sketch embedding segmented occupancy bars inside 1st floor study areas.
+ 
+![Circle Size Availability Sketch](Visualizations_1/DQ_2_Vis_Elizabeth.jpeg)
+**Figure 16.** Assignment 1 matrix sketch using circle size on floor plans to encode seat availability rate.
+ 
+![Refined Color Availability Sketch](Visualizations_1/DQ_2_Vis_Refined_Elizabeth.jpeg)
+**Figure 17.** Assignment 1 refined sketch replacing circle size with color to encode seat availability rate.
+ 
+![Heatmap Sketch](Visualizations_1/DQ_4_Vis_Elizabeth.jpeg)
+**Figure 18.** Assignment 1 heatmap sketch of average occupancy across locations and times.
+
+Three points from these sketches continued into later designed.
+- Color and position over size: the refined availbility sketch (Figure 17) replaced circle size with color because availability differencs were hard to judge from just circle area. In assignment 2, we went further and replaecd the map with a scatterplot that encodes availability by position on a common scale.
+- Aggregation and faceting: Many of our sketches could only shwo room room, one day, or even just one floor per drawing. We decided that aggregating observations and showing multiple views would scale better than drawing one view per oservation.
+- Spatial context doesn't scale: The floor plan sketches gave useful context about where spaces are located, but each one was limited to a single floor and stuggled to show change across time slots. Since our questions depended on comparing six locations across five times, we moved toward using non-spatial charts.
+
+#### Assignment 2: Explorations and Alternatives
+
+Our exploratory plots ([notebook](Notebooks/Task_3_Data_Exploration.ipynb)) included an occupancy-over-time chart, a noise vs. availability scatterplot, traffic-level box plots, an an availability ranking bar chart. These plots showed the first real patterns in the data (look at Evolution of findings below) and suggested which chart forms suited our questions the best. We then built three alternative visualizations:
+
+![Task 4 Heatmap](Visualizations_2/task4_vis1.png)
+**Figure 19.** Assignment 2 heatmap of average occupancy rate by day of week and time of day, aggregated across all locations.
+ 
+![Task 4 Reliability Scatterplot](Visualizations_2/task4_vis2.png)
+**Figure 20.** Assignment 2 reliability scatterplot comparing mean availability rate with availability standard deviation for each location.
+ 
+![Task 4 Ranked Bar Charts](Visualizations_2/task4_vis3.png)
+**Figure 21.** Assignment 2 ranked bar charts comparing average noise level and average availability rate by location.
+
+The heatmap gave a useful overview, but it combined all locations, so it couldn't show if individual spaces had different patterns. The reliability scatterplot was a completely new design that we had not created in assignment 1. It replaced the circle-sized map from Figure 16 with position on a common scale, and it added a second dimension which our other sketches didn't have, how much availability fluctuates. This became the core of the rest of our project.
+
+In Task 6, we refined the scatterplot and the bar charts:
+ 
+![Task 6 Refined Scatterplot](Visualizations_2/task_6_vis_2.png)
+**Figure 22.** Assignment 2 refined reliability scatterplot with hover details and quadrant lines at the mean availability and mean variability.
+ 
+![Task 6 Refined Bar Charts](Visualizations_2/task_6_vis_3.png)
+**Figure 23.** Assignment 2 refined ranked bar charts with hover details and a consistent color for each location across both views.
+
+Three refinements from this stage are in the final dashboard: hover details for exact values, quadrant reference lines for interpreting reliability, and on econsistent color per location across views.
+
+#### Assignment 3: Testing Temporal Filtering
+
+In assignment 3, we built an interactive Plotly version of the reliability scatterplot with time-of-day dropdown and hover tooltips. To make the comparison fair, we also converted the static version from a single aggregated view into six reliability views shown at the same time (look at Figures 7 and 8 from above). This step changed what the study was actually comparing, which is the static condition showing all times at once, while the interactive condition showed one time at a time. As the evaluation section explains, this difference turned out to be the most important result of the study.
+
+#### Assignment 4: Coordinated dashboard
+
+The final Streamlit dashboard (Figures 1 - 6) combines two coordinated views. Each element can be traced to an earlier design or evaluation result:
+
+| Dashboard Element | Origin | How It Changed and Why |
+|:---|:---|:---|
+| Reliability scatter plot | Assignment 2, visualization 2 | Kept the mean vs. standard deviation design. Replaced the “Most Reliable” and “Least Reliable” labels with descriptive labels for all four quadrants, because assignment 3 participants struggled to interpret reliability. |
+| Temporal availability line chart | Replaces the assignment 2 heatmap and the assignment 3 time dropdown | The heatmap merged all locations, and the dropdown hid all but one time. The line chart shows every location across all five times at once, and its connecting lines make change between times visible. |
+| Consistent location colors | Assignment 2, task 6 bar charts | extend across two different chart types so users can match each location between views. |
+| Linked location selection | New; recommended in the assignment 3 reflection | Clicking a location in either chart highlights it in both, so users can follow one space across both views. |
+|Weekday filter | New; build on day_of_week from Assignment 2 | Filtering applies to weekdays, which sets the context for the analysis, rather than to time, which is the comparison itself. |
+| Hover details with observation counts | Assignment 2 hover, extended | Counts show how many observations each average is based on, which matters once the weekday filter reduces the sample. |
+| Clear Location Selection button | New | Restores full visibility after a selection. | 
+
+Overall, our designs moved from many chart forms that each showed one part of the data to a smaller number of coordinated views that show the comparisons our questions require together.
+
+
 
 Mention somewhere how we incorporated a similar version of Exploratory Visualization #1 from Assignment 2 into the final system (AKA the temporal line chart part of the new system) to better support the scatterplot
 
