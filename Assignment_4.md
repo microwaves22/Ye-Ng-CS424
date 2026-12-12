@@ -297,6 +297,26 @@ In Task 6, we refined the scatterplot and the bar charts:
 
 Three refinements from this stage are in the final dashboard: hover details for exact values, quadrant reference lines for interpreting reliability, and on econsistent color per location across views.
 
+#### Assignment 3: Testing Temporal Filtering
+
+In assignment 3, we built an interactive Plotly version of the reliability scatterplot with time-of-day dropdown and hover tooltips. To make the comparison fair, we also converted the static version from a single aggregated view into six reliability views shown at the same time (look at Figures 7 and 8 from above). This step changed what the study was actually comparing, which is the static condition showing all times at once, while the interactive condition showed one time at a time. As the evaluation section explains, this difference turned out to be the most important result of the study.
+
+#### Assignment 4: Coordinated dashboard
+
+The final Streamlit dashboard (Figures 1 - 6) combines two coordinated views. Each element can be traced to an earlier design or evaluation result:
+
+| Dashboard Element | Origin | How It Changed and Why |
+|:---|:---|:---|
+| Reliability scatter plot | Assignment 2, visualization 2 | Kept the mean vs. standard deviation design. Replaced the “Most Reliable” and “Least Reliable” labels with descriptive labels for all four quadrants, because assignment 3 participants struggled to interpret reliability. |
+| Temporal availability line chart | Replaces the assignment 2 heatmap and the assignment 3 time dropdown | The heatmap merged all locations, and the dropdown hid all but one time. The line chart shows every location across all five times at once, and its connecting lines make change between times visible. |
+| Consistent location colors | Assignment 2, task 6 bar charts | extend across two different chart types so users can match each location between views. |
+| Linked location selection | New; recommended in the assignment 3 reflection | Clicking a location in either chart highlights it in both, so users can follow one space across both views. |
+|Weekday filter | New; build on day_of_week from Assignment 2 | Filtering applies to weekdays, which sets the context for the analysis, rather than to time, which is the comparison itself. |
+| Hover details with observation counts | Assignment 2 hover, extended | Counts show how many observations each average is based on, which matters once the weekday filter reduces the sample. |
+| Clear Location Selection button | New | Restores full visibility after a selection. | 
+
+Overall, our designs moved from many chart forms that each showed one part of the data to a smaller number of coordinated views that show the comparisons our questions require together.
+
 
 
 ## 4. Development Process and Individual Contributions
