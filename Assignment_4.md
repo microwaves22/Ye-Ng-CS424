@@ -272,6 +272,31 @@ Three points from these sketches continued into later designed.
 - Aggregation and faceting: Many of our sketches could only shwo room room, one day, or even just one floor per drawing. We decided that aggregating observations and showing multiple views would scale better than drawing one view per oservation.
 - Spatial context doesn't scale: The floor plan sketches gave useful context about where spaces are located, but each one was limited to a single floor and stuggled to show change across time slots. Since our questions depended on comparing six locations across five times, we moved toward using non-spatial charts.
 
+#### Assignment 2: Explorations and Alternatives
+
+Our exploratory plots ([notebook](Notebooks/Task_3_Data_Exploration.ipynb)) included an occupancy-over-time chart, a noise vs. availability scatterplot, traffic-level box plots, an an availability ranking bar chart. These plots showed the first real patterns in the data (look at Evolution of findings below) and suggested which chart forms suited our questions the best. We then built three alternative visualizations:
+
+![Task 4 Heatmap](Visualizations_2/task4_vis1.png)
+**Figure 19.** Assignment 2 heatmap of average occupancy rate by day of week and time of day, aggregated across all locations.
+ 
+![Task 4 Reliability Scatterplot](Visualizations_2/task4_vis2.png)
+**Figure 20.** Assignment 2 reliability scatterplot comparing mean availability rate with availability standard deviation for each location.
+ 
+![Task 4 Ranked Bar Charts](Visualizations_2/task4_vis3.png)
+**Figure 21.** Assignment 2 ranked bar charts comparing average noise level and average availability rate by location.
+
+The heatmap gave a useful overview, but it combined all locations, so it couldn't show if individual spaces had different patterns. The reliability scatterplot was a completely new design that we had not created in assignment 1. It replaced the circle-sized map from Figure 16 with position on a common scale, and it added a second dimension which our other sketches didn't have, how much availability fluctuates. This became the core of the rest of our project.
+
+In Task 6, we refined the scatterplot and the bar charts:
+ 
+![Task 6 Refined Scatterplot](Visualizations_2/task_6_vis_2.png)
+**Figure 22.** Assignment 2 refined reliability scatterplot with hover details and quadrant lines at the mean availability and mean variability.
+ 
+![Task 6 Refined Bar Charts](Visualizations_2/task_6_vis_3.png)
+**Figure 23.** Assignment 2 refined ranked bar charts with hover details and a consistent color for each location across both views.
+
+Three refinements from this stage are in the final dashboard: hover details for exact values, quadrant reference lines for interpreting reliability, and on econsistent color per location across views.
+
 
 
 ## 4. Development Process and Individual Contributions
