@@ -245,7 +245,35 @@ We also set observation rules to keep the collections consistent: chairs holding
 
 In assignment 2, we prepared the data in Pandas. We merged the weather and study data on date and time, then we derived the capacity, occupancy rate, availability rate, day of week, and traffic level. Checking capacity's summary statistics showed that there was an unusually high maximum for the 1st Floor CS Study Lonuge. We looked into it and fixed the data-entry typos. We also removed observations taken outside of the five final time slots and saved the result as `transformed_study_data.csv`.
 
-The most notable of these transformations
+The most notable of these transformations was availability rate. Raw open-seat counts can't be compared across areas of very different sizes. For example, ten open seats in a small area is different than ten open seats in a large hallway area. We divided open seats by capacity and put every location on the same 0-100% scale. This made the reliability scatterplot possible, because carping mean availability and its standard deviation across locations only makes sense with a common scale. Every chart in the final dashboard is built on this rate: `app.py` groups it by location (mean, standard deviation, and count) for the scatterplot, and by location and time for the line chart. Similarly, the day_of_week attribute we derived for the assignment 2 heatmap later became the basis for the assignment 4 weekday filter.
+
+### Evolution of VIsual Design
+
+#### Assignment 1: Sketching a Wide Variety of Encodings
+Before we had full data, our sketches looked at a wide range of forms: a radial clock for noise, floor plans with segmented bars and dot charts, calendar glphs for weather, a circle-xize matrix on floor plans, a heatmap, and scatterplot
+
+[Radial Clock Noise Sketch](Visualizations_1/Average_dB_pie_colors.jpeg)
+**Figure 14.** Assignment 1 radial clock sketch encoding average noise level by time of day for a single study space.
+ 
+![Floor Plan Occupancy Sketch](Visualizations_1/Occupancy_and_Temporal_Data.jpeg)
+**Figure 15.** Assignment 1 floor plan sketch embedding segmented occupancy bars inside 1st floor study areas.
+ 
+![Circle Size Availability Sketch](Visualizations_1/DQ_2_Vis_Elizabeth.jpeg)
+**Figure 16.** Assignment 1 matrix sketch using circle size on floor plans to encode seat availability rate.
+ 
+![Refined Color Availability Sketch](Visualizations_1/DQ_2_Vis_Refined_Elizabeth.jpeg)
+**Figure 17.** Assignment 1 refined sketch replacing circle size with color to encode seat availability rate.
+ 
+![Heatmap Sketch](Visualizations_1/DQ_4_Vis_Elizabeth.jpeg)
+**Figure 18.** Assignment 1 heatmap sketch of average occupancy across locations and times.
+
+Three points from these sketches continued into later designed.
+- Color and position over size: the refined availbility sketch (Figure 17) replaced circle size with color because availability differencs were hard to judge from just circle area. In assignment 2, we went further and replaecd the map with a scatterplot that encodes availability by position on a common scale.
+- Aggregation and faceting: Many of our sketches could only shwo room room, one day, or even just one floor per drawing. We decided that aggregating observations and showing multiple views would scale better than drawing one view per oservation.
+- Spatial context doesn't scale: The floor plan sketches gave useful context about where spaces are located, but each one was limited to a single floor and stuggled to show change across time slots. Since our questions depended on comparing six locations across five times, we moved toward using non-spatial charts.
+
+
+
 ## 4. Development Process and Individual Contributions
 
 ### Technical Challenges
