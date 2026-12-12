@@ -247,7 +247,7 @@ In assignment 2, we prepared the data in Pandas. We merged the weather and study
 
 The most notable of these transformations was availability rate. Raw open-seat counts can't be compared across areas of very different sizes. For example, ten open seats in a small area is different than ten open seats in a large hallway area. We divided open seats by capacity and put every location on the same 0-100% scale. This made the reliability scatterplot possible, because carping mean availability and its standard deviation across locations only makes sense with a common scale. Every chart in the final dashboard is built on this rate: `app.py` groups it by location (mean, standard deviation, and count) for the scatterplot, and by location and time for the line chart. Similarly, the day_of_week attribute we derived for the assignment 2 heatmap later became the basis for the assignment 4 weekday filter.
 
-### Evolution of VIsual Design
+### Evolution of Visual Design
 
 #### Assignment 1: Sketching a Wide Variety of Encodings
 Before we had full data, our sketches looked at a wide range of forms: a radial clock for noise, floor plans with segmented bars and dot charts, calendar glphs for weather, a circle-xize matrix on floor plans, a heatmap, and scatterplot
