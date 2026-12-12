@@ -198,23 +198,26 @@ Several factors could potentially influence seat availability, such as the physi
 Further investigation could include collecting more detailed information about each study location, observing student usage patterns, and gathering feedback about students' study-space preferences. Collecting observations over a longer period would also help identify whether the patterns found in this analysis persist over time or change across different weeks or months. Furthermore, recording observations more frequently throughout the day, such as every hour instead of every two hours, could provide a more detailed understanding of how seat availability changes and capture fluctuations that may occur between the existing observation periods. These additional data could help explain why certain locations consistently have more available seating than others and provide a more comprehensive understanding of study-space usage.
 
 # Task 3: Document the Evolution of Your Project
-Along the process of our four assignments, our project narrowed from a broad question, "what makes a good study spot in the CDRLC", to a focused tool used for deciding where a student is most likely to find a seat, and when. Each part contributed to changed the next part. Pilot testing helped with simplifying what we recording, data preparation make it easy to compare location. The alternatives in assignment 2 introduced reliability as an attribute. Then, the evaluation in assignment 3 showed which interactions helped users and which got in the way. This section explain how each part of the project changed and why.
+Along the process of our four assignments, our project narrowed from a broad question, "what makes a good study spot in the CDRLC?", to a focused tool used for deciding where a student is most likely to find a seat and when. Each part contributed to improve the next part. Pilot testing helped with simplifying what we recorded and data preparation made it easy to compare locations. The exploratory visualizations in Assignment 2 introduced reliability as an attribute. Then, the evaluation in Assignment 3 showed which interactions helped users and which got in the way. This section explains how each part of the project changed and why.
 
 ### Project Timeline Overview
 | Stage | Questions | Data | Visualization Design | Cause of Change |
 |:---|:---|:---|:---|:---|
 | Assignment 1 | Four broad questions (availability, study quality, amenities, and study activites), refine after collection | 23 attributes across 14 locations, reduced to 8 attributes across 6 merged areas and 5 time slots | Hand sketches : radial clock, floor plans, calendar glyphs, circle matrix, heatmap, scatterplot | From pilot collection and the professor's feedback we revised it accordingly. Some important factors were due to limited time, duration it would take to collect data, and unneeded attributes. |
-| Assignment 2 | Reliability, noise vs. seating, occupancy patterns, high vs low. traffic | weather merged in; capacity, occupancy rate, availability rate, day of week, and traffic level derived. Also, data-entry errors were corrected | Heatmap, reliability scatterplot, and ranked bar charts, refined with hover, quadrants, and consistent colors | Exploratory analysis of the transformed dataset contributed towards these changes. |
+| Assignment 2 | Reliability, noise vs. seating, occupancy patterns, high vs low. traffic | Weather merged in; capacity, occupancy rate, availability rate, day of week, and traffic level derived. Also, data-entry errors were corrected | Heatmap, reliability scatterplot, and ranked bar charts, refined with hover, quadrants, and consistent colors | Exploratory analysis of the transformed dataset contributed towards these changes. |
 | Assignment 3 | Does temporal filtering improve reliability analysis? | Evaluation results from 12 participants | Static small multiples vs. interactive time drop down and hovering | Hypothesis-driven user study |
 | Assignment 4 | Reliability, daily availability patterns, weekday consistency, Same transformed data set, aggregated by location, time, and weekday in the dashboard | Coordinated Streamlit dashboard with linked selection and weekday filter | Assignment 3 evaluation results contributed towards these adjustments
 
 **Assignment 1: questions were shaped by what we could record.**
+
 We wrote the original questions before collecting any data, and two of them were dependent on information we later stopped recording. The amenities question relied on attributes like nearby outlets, window access, and detailed seating types, which the pilot and professor feedback showed were too granular to record consistenly. We replaced it with a weather question because weather condition and temperature were still being collected. We also rewrote "studying quality" as "focused, distraction-free studying" so that it could be answered with measurable attributes (noise level and occupancy) instead of a personal judgment.
 
-**Assignment 2: questions were shaped by what the data could answer**
-Once we started exploring, we changed the questions again to match the attributes that actually supported analysis. The weather question became a comparison of high-traffic and low-traffic spaces, using a traffic level attribute we derived during data preparation. The distraction-free question also became a more testable relationship between noise and seat availability. The popularity question changed and included day of week once we derived that attribute from the data.
+**Assignment 2: questions were shaped by what the data could answer.**
+
+Once we started exploring, we changed the questions again to match the attributes that actually supported analysis. We abandoned the weather questions that we had previously and replaced it was a question that is a comparison of high-traffic and low-traffic spaces, using a traffic level attribute we derived during data preparation. The distraction-free question also became a more testable relationship between noise and seat availability. The popularity question changed and included day of week once we derived that attribute from the data.
 
 **Assignment 4: a more specific final focus**
+
 The final dashboard centers on two questions: which locations are reliable for finding a seat, and how availability changes across times of day and weekdays. Our main visualization had been built, refind, and evaluated around these questions in Assignments 2 and 3. They're also the question that a student can act on more directly when choosing where to go. The noise and traffic questions contribute to our understanding of the spaces in assignment 2, but the final dashboard doesn't use them.
 
 ### Evolution of Questions and Data
@@ -229,7 +232,7 @@ The final dashboard centers on two questions: which locations are reliable for f
 
 #### **How the Data Evolved**
 
-Our initial data collection plan used 23 attributes, 14 locations, and hourly visits from 9AM to 6PM over five weekdays. The pilot collection on September 17, 2026 showed that this plan wasn’t workable. Covering every designated study spot on Floors 1 to 5 took one person about 30 minutes, and several attributes couldn’t be recorded consistently by both people collecting. Our professor also advised us to collect more observations and record fewer attributes. So we made the following revisions:
+Our initial data collection plan used 23 attributes, 14 locations, and hourly visits from 9AM to 6PM over five weekdays. The pilot collection on September 17, 2026 showed that this plan wasn’t workable. Covering every designated study spot on Floors 1 to 5 took one person about 30 minutes, and several attributes couldn’t be recorded consistently by both people collecting. Our professor also advised us to collect more observations and record fewer attributes, so we made the following revisions:
 
 | Pilot Problem | Revision | Effect on the Data | 
 |:---|:---|:---|
@@ -266,13 +269,13 @@ Before we had full data, our sketches looked at a wide range of forms: a radial 
 **Figure 18.** Assignment 1 heatmap sketch of average occupancy across locations and times.
 
 Three points from these sketches continued into later designed.
-- Color and position over size: the refined availbility sketch (Figure 17) replaced circle size with color because availability differencs were hard to judge from just circle area. In assignment 2, we went further and replaecd the map with a scatterplot that encodes availability by position on a common scale.
-- Aggregation and faceting: Many of our sketches could only shwo room room, one day, or even just one floor per drawing. We decided that aggregating observations and showing multiple views would scale better than drawing one view per oservation.
+- Color and position over size: the refined availbility sketch (Figure 17) replaced circle size with color because availability differencs were hard to judge from just circle area. In Assignment 2, we went further and replaced the map with a scatterplot that encodes availability by position on a common scale.
+- Aggregation and faceting: Many of our sketches could only one room, one day, or even just one floor per drawing. We decided that aggregating observations and showing multiple views would scale better than drawing one view per observation.
 - Spatial context doesn't scale: The floor plan sketches gave useful context about where spaces are located, but each one was limited to a single floor and stuggled to show change across time slots. Since our questions depended on comparing six locations across five times, we moved toward using non-spatial charts.
 
 #### **Assignment 2: Explorations and Alternatives**
 
-Our exploratory plots ([notebook](Notebooks/Task_3_Data_Exploration.ipynb)) included an occupancy-over-time chart, a noise vs. availability scatterplot, traffic-level box plots, an an availability ranking bar chart. These plots showed the first real patterns in the data (look at Evolution of findings below) and suggested which chart forms suited our questions the best. We then built three alternative visualizations:
+Our exploratory plots ([Plot 1 Notebook](Notebooks/Vis_1.ipynb), [Plot 2 Notebook](Notebooks/Vis_2.ipynb), [Plot 3 Notebook](Notebooks/Vis_3.ipynb)) included an occupancy-over-time chart, a noise vs. availability scatterplot, traffic-level box plots, an an availability ranking bar chart. These plots showed the first real patterns in the data (look at Evolution of findings below) and suggested which chart forms suited our questions the best. We then built three alternative visualizations:
 
 ![Task 4 Heatmap](Visualizations_2/task4_vis1.png)
 **Figure 19.** Assignment 2 heatmap of average occupancy rate by day of week and time of day, aggregated across all locations.
@@ -297,7 +300,7 @@ Three refinements from this stage are in the final dashboard: hover details for 
 
 #### **Assignment 3: Testing Temporal Filtering**
 
-In assignment 3, we built an interactive Plotly version of the reliability scatterplot with time-of-day dropdown and hover tooltips. To make the comparison fair, we also converted the static version from a single aggregated view into six reliability views shown at the same time (look at Figures 7 and 8 from above). This step changed what the study was actually comparing, which is the static condition showing all times at once, while the interactive condition showed one time at a time. As the evaluation section explains, this difference turned out to be the most important result of the study.
+In Assignment 3, we built an interactive Plotly version of the reliability scatterplot with time-of-day dropdown and hover tooltips. To make the comparison fair, we also converted the static version from a single aggregated view into six reliability views shown at the same time (look at Figures 7 and 8 from above). This step changed what the study was actually comparing, which is the static condition showing all times at once, while the interactive condition showed one time at a time. As the evaluation section explains, this difference turned out to be the most important result of the study.
 
 #### **Assignment 4: Coordinated dashboard**
 
@@ -305,9 +308,9 @@ The final Streamlit dashboard (Figures 1 - 6) combines two coordinated views. Ea
 
 | Dashboard Element | Origin | How It Changed and Why |
 |:---|:---|:---|
-| Reliability scatter plot | Assignment 2, visualization 2 | Kept the mean vs. standard deviation design. Replaced the “Most Reliable” and “Least Reliable” labels with descriptive labels for all four quadrants, because assignment 3 participants struggled to interpret reliability. |
+| Reliability scatter plot | Assignment 2, Visualization 2 | Kept the mean vs. standard deviation design. Replaced the “Most Reliable” and “Least Reliable” labels with descriptive labels for all four quadrants, because assignment 3 participants struggled to interpret reliability. |
 | Temporal availability line chart | Replaces the assignment 2 heatmap and the assignment 3 time dropdown | The heatmap merged all locations, and the dropdown hid all but one time. The line chart shows every location across all five times at once, and its connecting lines make change between times visible. |
-| Consistent location colors | Assignment 2, task 6 bar charts | extend across two different chart types so users can match each location between views. |
+| Consistent location colors | Assignment 2, Task 6 bar charts | Extend across two different chart types so users can match each location between views. |
 | Linked location selection | New; recommended in the assignment 3 reflection | Clicking a location in either chart highlights it in both, so users can follow one space across both views. |
 |Weekday filter | New; build on day_of_week from Assignment 2 | Filtering applies to weekdays, which sets the context for the analysis, rather than to time, which is the comparison itself. |
 | Hover details with observation counts | Assignment 2 hover, extended | Counts show how many observations each average is based on, which matters once the weekday filter reduces the sample. |
@@ -336,22 +339,26 @@ The pilot evaluation with two participants was itself an early finding: neither 
 | Mean difficulty (1–10) | 5.3 | 5.3 | 
 
 ![Mean Accuracy by Condition](Visualizations_3/mean_accuracy.png) 
+
 **Figure 24.** Assignment 3 mean accuracy by visualization condition. 
 
 ![Task Accuracy by Condition](Visualizations_3/task_type_accuracy.png) 
+
 **Figure 25.** Assignment 3 accuracy by analytical task and visualization condition. 
 
 ![Completion Time by Condition](Visualizations_3/completion_time.png) 
+
 **Figure 26.** Assignment 3 task completion time by visualization condition. 
 
 ![Participant-Level Completion Time](Visualizations_3/participant_time.png) 
+
 **Figure 27.** Assignment 3 completion time for each participant across both conditions.
 
 The results ultimately didn’t support our hypothesis. Participants were less accurate, slower, and slightly less confident with the interactive visualization. The accuracy gap came almost entirely from the quantitative difference task, while the temporal change task was equally difficult in both conditions at 58.30%. Interactive completion times were also much more spread out, with several participants taking more than two minutes longer than they did with the static version.
 
 #### **How the Results Shaped Assignment 4**
 
-We did not take these results as “interaction is worse.” Instead, we determined that interaction that hides the information needed for a comparison makes the comparison harder. The dropdown forced participants to switch views and remember values from one time period while looking at another. The static version performed better because everything a participant needed to compare was visible at once. This principle guided our assignment 4 decisions:
+We did not take these results as “interaction is worse.” Instead, we determined that interaction that hides the information needed for a comparison makes the comparison harder. The dropdown forced participants to switch views and remember values from one time period while looking at another. The static version performed better because everything a participant needed to compare was visible at once. This principle guided our Aassignment 4 decisions:
 
 | Assignment 3 Result | Assignment 4 Design Decision |
 |:---|:---|
@@ -361,7 +368,7 @@ We did not take these results as “interaction is worse.” Instead, we determi
 | Lower confidence (5.9 vs. 6.5) and repeated confusion about reliability | Four descriptive quadrant labels and a "How to use this dashboard" guide explain the encoding inside the dashboard. |
 | Filtering itself was not the problem; hiding the compared values was | The weekday filter remains, because it narrows the analysis context without hiding times or locations. |
 
-We also kept the study’s limitations in mind. With just twelve participants and only six locations, the results point to a design direction rather than prove that one design is better. The assignment 4 dashboard has not yet been formally evaluated, so whether these changes improve accuracy and speed remain yet to be tested.
+We also kept the study’s limitations in mind. With just twelve participants and only six locations, the results point to a design direction rather than prove that one design is better. The Assignment 4 dashboard has not yet been formally evaluated, so whether these changes improve accuracy and speed remain yet to be tested.
 
 ### Evolution of Findings
 
@@ -374,7 +381,7 @@ We also kept the study’s limitations in mind. With just twelve participants an
 - Assignment 4 (precise answers): The coordinated dashboard allowed us to answer our questions with specific numbers across locations, times, and weekdays (Findings 1-3)/
 
 #### **Patterns That Challenged Our Assumptions**
-1. **No location escaped having a midday dip:** In assignment 2, we saw that occupancy peaked around 1PM overall, and we expected some spaces to act as a fallback during that peak. Instead, all six locations reached their lowest mean availability at 1PM. Even the Quiet lounge, which we thought of as a good backup space, drops to 9.10%. This changed the question from “where is it empty at noon?” to “which location drops the least?” The answer is the 1st Floor CS Study Lounge, which keeps 56.63% availability at 1PM.
+1. **No location escaped having a midday dip:** In Assignment 2, we saw that occupancy peaked around 1 PM overall, and we expected some spaces to act as a fallback during that peak. Instead, all six locations reached their lowest mean availability at 1 PM. Even the Quiet lounge, which we thought of as a good backup space, drops to 9.10%. This changed the question from “where is it empty at noon?” to “which location drops the least?” The answer is the 1st Floor CS Study Lounge, which keeps 56.63% availability at 1 PM.
 
 2. **Similar averages can hide very different reliability:** Our assignment 2 bar ranking placed Sandella Cafe and the 4th Floor Study Lounge in the same middle tier. The final dashboard shows nearly identical means (56.16% and 57.53%) but very different standard deviations (29.70 vs 15.86 percentage points). A moderate average had looked like a moderately safe choice, but for Sandella Cafe it is not.
 
@@ -386,7 +393,7 @@ We also kept the study’s limitations in mind. With just twelve participants an
 
 #### **Summary**
 
-Over the semester, our project moved from describing study spaces to supporting a decision of where should a student go, and at what time? Each stage reduced granularity and increased comparability. We recorded fewer attributes, normalized seat counts into rates, and replaced spatial sketches with charts built on common scales. The assignment 3 evaluation then shaped how the final views should be combined. Our understanding of the CDRLC changed in the same way. Averages first suggested a simple ranking of spaces, adding variability showed that averages can be misleading, and the temporal view showed that some of that variability is a predictable daily rhythm rather than unpredictability.
+Over the semester, our project moved from describing study spaces to supporting a decision of where should a student go, and at what time? Each stage reduced granularity and increased comparability. We recorded fewer attributes, normalized seat counts into rates, and replaced spatial sketches with charts built on common scales. The Assignment 3 evaluation then shaped how the final views should be combined. Our understanding of the CDRLC changed in the same way. Averages first suggested a simple ranking of spaces, adding variability showed that averages can be misleading, and the temporal view showed that some of that variability is a predictable daily rhythm rather than unpredictability.
 
 
 # Task 4: Development Process and Individual Contributions
@@ -496,22 +503,22 @@ Both team members contributed to every assignment. The table below shows who led
 |:---|:---|:---|:---|:---|
 | **Implementation** (data collection and dataset) | Planned and ran the pilot test and took notes; split data collection roughly 50/50 using a [shared Google Calendar](https://calendar.google.com/calendar/u/0?cid=YjE2YTU3M2UyNDFhZTBmNTMzMTZkODcwYTdhYjYzZDBlMDYwMmFlOTk1NTNkOTZmNWZkMWNkNzM3MWQ1NGFjZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t); both entered observations in the spreadsheet | Walked to each location to count chairs and outlets and record seating types; created the collection calendar; wrote the pilot protocol and timing; created the pilot dataset and the final dataset; added photos of the study areas | Prepared the cleaned data files and added the dataset links to the report | `Data/`, `Visualizations_1/` |
 | **Analysis** (design and abstraction) | Met with the professor to review the topic and attributes; revised the post-pilot data dictionary and created the final data dictionary | Created three visualization sketches and a refined sketch; wrote each sketch's marks, channels, attributes and the domain question it answers | Created the initial data dictionary; wrote the four task abstractions; created three visualization sketches and a refined sketch | `Visualizations_1/` |
-| **Documentation** | Brainstormed the project idea; wrote the topic description, domain questions and attributes | Wrote the initial observation description and domain questions; pilot findings and issues (Task 2); data description, limitations and biases, abstraction reflection and refined domain questions (Task 3); sketch summaries (Task 5); collaboration process (Task 7) | Revised the observation description and domain questions, the pilot findings and the first half of Task 3; wrote the design summary (Task 6); embedded the sketches; formatting and clean-up | `Assignment_1.md` |
+| **Documentation** | Brainstormed the project idea; wrote the topic description, domain questions and attributes | Wrote the initial observation description and domain questions; pilot findings and issues (Task 2); data description, limitations and biases, abstraction reflection and refined domain questions (Task 3); sketch summaries (Task 5); collaboration process (Task 7) | Revised the observation description and domain questions, the pilot findings and the first half of Task 3; wrote the task abstractions (Task 4), created 3 sketches and refined 1 sketch (Task 5), wrote the design summary (Task 6); embedded the sketches; formatting and clean-up | `Assignment_1.md` |
  
 #### Assignment 2: Exploration and Visualization Alternatives
  
 | Type of Work | Michelle | Elizabeth | Evidence |
 |:---|:---|:---|:---|
 | **Implementation** | Heatmap of occupancy by weekday and time (Visualization 1); noise vs. seat availability code, the traffic-level confounder and the seat availability chart in the exploration notebook | Merged the weather and study data, derived the new attributes, fixed the data-entry typos and saved `transformed_study_data.csv`; first exploratory chart and file naming convention; scatterplot (Visualization 2) and ranked bar charts (Visualization 3); hover, quadrant and consistent-color iterations for Visualizations 2 and 3; added the newly collected data | `Notebooks/Task_2_Data_Prep.ipynb`, `Notebooks/Task_3_Data_Exploration.ipynb`, `Notebooks/Vis_1.ipynb` to `Vis_3.ipynb`, `Data/transformed_study_data.csv`  |
-| **Analysis** | Explained what the exploratory visualizations show; corrected the traffic-level interpretation; proposed interactions for Visualization 1 | Wrote the four revised domain questions; described the exploratory visualizations and revised the descriptions of the plots; explained the rationale and interactions for Visualizations 2 and 3 | `Notebooks/`  |
-| **Documentation** | Embedded the figures next to their descriptions and revised Task 3; Visualization 1 write-up; current design summary (Task 7) | Task 1 questions; Task 2 data preparation and the reasoning behind the transformations; Visualization 2 and 3 write-ups; Task 6 iterations; file links and path fixes | `Assignment_2.md`, `Visualizations_2/` |
+| **Analysis** | Explained what the exploratory visualizations show; corrected the traffic-level interpretation; proposed interactions for Visualization 1 | Wrote the four revised domain questions; described the exploratory visualizations and revised the descriptions of the plots; explained the rationale and interactions for Visualizations 2 and 3 (Task 5) | `Notebooks/`  |
+| **Documentation** | Embedded the figures next to their descriptions and revised Task 3; Visualization 1 write-up; current design summary (Task 7) | Task 1 questions; Task 2 data preparation and the reasoning behind the transformations; Visualization 2 and 3 write-ups; Task 6 iterations; file links and path fixes; embedded figures with their descriptions | `Assignment_2.md`, `Visualizations_2/` |
  
 #### Assignment 3: Interaction and Evaluation
  
 | Type of Work | Michelle | Elizabeth | Evidence |
 |:---|:---|:---|:---|
 | **Implementation** | Set up the four Google Forms, participant IDs and meeting times; organized the counterbalancing groups; wrote the study scripts and participant message; collected data from all participants | Built the static and interactive visualizations in Plotly (time dropdown, hover details, point sizing, package information); cleaned and prepared the evaluation data | `Notebooks/Assignment_3.ipynb`, `Data/evaluation_results_cleaned.csv`  |
-| **Analysis** | Created the counterbalancing plan; ran the pilot evaluation and the adjustments it required; created the study questions | Reviewed the study questions; wrote the evaluation question, hypothesis, task sets and expected answers; defined variables and measurements; analyzed accuracy, completion time and task-level results; wrote the evaluation discussion and reflection | `Notebooks/Quantitative_Vis_Analysis.ipynb`, `Visualizations_3/`|
+| **Analysis** | Created the counterbalancing plan; ran the pilot evaluation and the adjustments it required | Reviewed the study questions; wrote the evaluation question, hypothesis, task sets and expected answers; defined variables and measurements; analyzed accuracy, completion time and task-level results; wrote the evaluation discussion and reflection | `Notebooks/Quantitative_Vis_Analysis.ipynb`, `Visualizations_3/`|
 | **Documentation** | Evaluation plan and script (Task 2); evaluation write-up (Task 3) | Visualization write-up (Task 1); evaluation design write-up (Task 2) and the revised script; pilot evaluation summary; quantitative analysis (Task 4); reflection and recommendations (Task 5) | `Assignment_3.md` |
  
 #### Assignment 4: Visual Analytics Interface
