@@ -219,7 +219,7 @@ The final dashboard centers on two questions: which locations are reliable for f
 
 ### Evolution of Questions and Data
 
-#### How the Domain Questions Evolved
+#### **How the Domain Questions Evolved**
 
 | Assignment 1 (Original) | Assignment 1 (Refined After Collection) | Assignment 2 | Role in Assignment 4 | 
 |:---|:---|:---|:---|
@@ -227,7 +227,7 @@ The final dashboard centers on two questions: which locations are reliable for f
 | Which spaces provide the studying quality I want? | Which study spaces are best suited for focused, distraction-free studying? | Are the quietest study spaces also the hardest spaces to find a seat? | Explored in Assignment 2 (ranked bar charts), but was not added in the final dashboard |
 | Which study spaces best fit different study activities? | How does the popularity of different stuyd spaces change? | How do occupancy patterns vary across location, time of day, and day of week | Main question: Findings 2 and 3 (temporal line chart, weekday filter), reframed around availability |
 
-#### How the Data Evolved
+#### **How the Data Evolved**
 
 Our initial data collection plan used 23 attributes, 14 locations, and hourly visits from 9AM to 6PM over five weekdays. The pilot collection on September 17, 2026 showed that this plan wasn’t workable. Covering every designated study spot on Floors 1 to 5 took one person about 30 minutes, and several attributes couldn’t be recorded consistently by both people collecting. Our professor also advised us to collect more observations and record fewer attributes. So we made the following revisions:
 
@@ -247,7 +247,7 @@ The most notable of these transformations was availability rate. Raw open-seat c
 
 ### Evolution of Visual Design
 
-#### Assignment 1: Sketching a Wide Variety of Encodings
+#### **Assignment 1: Sketching a Wide Variety of Encodings**
 Before we had full data, our sketches looked at a wide range of forms: a radial clock for noise, floor plans with segmented bars and dot charts, calendar glphs for weather, a circle-xize matrix on floor plans, a heatmap, and scatterplot
 
 [Radial Clock Noise Sketch](Visualizations_1/Average_dB_pie_colors.jpeg)
@@ -270,7 +270,7 @@ Three points from these sketches continued into later designed.
 - Aggregation and faceting: Many of our sketches could only shwo room room, one day, or even just one floor per drawing. We decided that aggregating observations and showing multiple views would scale better than drawing one view per oservation.
 - Spatial context doesn't scale: The floor plan sketches gave useful context about where spaces are located, but each one was limited to a single floor and stuggled to show change across time slots. Since our questions depended on comparing six locations across five times, we moved toward using non-spatial charts.
 
-#### Assignment 2: Explorations and Alternatives
+#### **Assignment 2: Explorations and Alternatives**
 
 Our exploratory plots ([notebook](Notebooks/Task_3_Data_Exploration.ipynb)) included an occupancy-over-time chart, a noise vs. availability scatterplot, traffic-level box plots, an an availability ranking bar chart. These plots showed the first real patterns in the data (look at Evolution of findings below) and suggested which chart forms suited our questions the best. We then built three alternative visualizations:
 
@@ -295,11 +295,11 @@ In Task 6, we refined the scatterplot and the bar charts:
 
 Three refinements from this stage are in the final dashboard: hover details for exact values, quadrant reference lines for interpreting reliability, and on econsistent color per location across views.
 
-#### Assignment 3: Testing Temporal Filtering
+#### **Assignment 3: Testing Temporal Filtering**
 
 In assignment 3, we built an interactive Plotly version of the reliability scatterplot with time-of-day dropdown and hover tooltips. To make the comparison fair, we also converted the static version from a single aggregated view into six reliability views shown at the same time (look at Figures 7 and 8 from above). This step changed what the study was actually comparing, which is the static condition showing all times at once, while the interactive condition showed one time at a time. As the evaluation section explains, this difference turned out to be the most important result of the study.
 
-#### Assignment 4: Coordinated dashboard
+#### **Assignment 4: Coordinated dashboard**
 
 The final Streamlit dashboard (Figures 1 - 6) combines two coordinated views. Each element can be traced to an earlier design or evaluation result:
 
@@ -314,6 +314,42 @@ The final Streamlit dashboard (Figures 1 - 6) combines two coordinated views. Ea
 | Clear Location Selection button | New | Restores full visibility after a selection. | 
 
 Overall, our designs moved from many chart forms that each showed one part of the data to a smaller number of coordinated views that show the comparisons our questions require together.
+
+### Evolution of Evaluation
+
+#### **What We Tested**
+
+Our evaluation question was whether temporal filtering improves users’ ability to analyze and compare seat availability reliability across times of day. We hypothesized that participants using the interactive visualization would finish faster with similar or greater accuracy. Twelve participants each completed one task set per condition, with groups counterbalanced by condition order and task set. The tasks were a quantitative difference task (estimating the availability gap between the most and least reliable locations at one time) and a temporal change task (deciding which of the two locations changed more between two times).
+
+The pilot evaluation with two participants was itself an early finding: neither participant understood “reliability” as the visualization defined it, and neither realized the interactive version had a drop down and hover. We added short explanatory notes for both, explained verbally, and switched to four pre-configured Google Forms to reduce moderator errors.
+
+#### **What We Found**
+
+| Measure | Static | Interactive | 
+|:---|---:|---:| 
+| Mean accuracy | **70.8%** | 50.0% | 
+| Quantitative difference task accuracy | **83.3%** | 41.7% | 
+| Temporal change task accuracy | 58.3% | 58.3% | 
+| Median completion time (s) | **107.5** | 134.0 | 
+| Completion time standard deviation (s) | **48.9** | 80.7 | 
+| Mean confidence (1–10) | **6.5** | 5.9 | 
+| Mean difficulty (1–10) | 5.3 | 5.3 | 
+
+![Mean Accuracy by Condition](Visualizations_3/mean_accuracy.png) 
+**Figure 24.** Assignment 3 mean accuracy by visualization condition. 
+
+![Task Accuracy by Condition](Visualizations_3/task_type_accuracy.png) 
+**Figure 25.** Assignment 3 accuracy by analytical task and visualization condition. 
+
+![Completion Time by Condition](Visualizations_3/completion_time.png) 
+**Figure 26.** Assignment 3 task completion time by visualization condition. 
+
+![Participant-Level Completion Time](Visualizations_3/participant_time.png) 
+**Figure 27.** Assignment 3 completion time for each participant across both conditions.
+
+The results ultimately didn’t support our hypothesis. Participants were less accurate, slower, and slightly less confident with the interactive visualization. The accuracy gap came almost entirely from the quantitative difference task, while the temporal change task was equally difficult in both conditions at 58.30%. Interactive completion times were also much more spread out, with several participants taking more than two minutes longer than they did with the static version.
+
+
 
 
 
