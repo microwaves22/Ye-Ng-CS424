@@ -363,6 +363,32 @@ We did not take these results as “interaction is worse.” Instead, we determi
 
 We also kept the study’s limitations in mind. With just twelve participants and only six locations, the results point to a design direction rather than prove that one design is better. The assignment 4 dashboard has not yet been formally evaluated, so whether these changes improve accuracy and speed remain yet to be tested.
 
+### Evolution of Findings
+
+#### **How our Understanding Evolved**
+
+- Assignment 1 (assumptions): Before collecting data, our question assumed that availability mainly depended on time of day, and that amenities and outdoor weather might influence where students study.
+- Assignment 2 (first patterns): Exploration showed occupancy peaking around 1PM and dropping by 5PM, with the 2nd Floor CS Study Lounge Quiet exceeding 90% occupancy at midday. The Quiet lounge was also the quietest space (about 38–50 dB), while Sandella Cafe and the Lobby Area were the loudest (near 69 dB). Traffic level separated occupancy more clearly (median 55% vs. 40%) than noise (median 56 dB vs. 54 dB). The 1st Floor CS Study Lounge had the highest average availability (over 70%), and the Quiet lounge had the lowest (about 40%). At this stage, we were ranking spaces by their averages. 
+- Assignment 2 (adding variability): The reliability scatterplot added a second measure: how much availability fluctuates. A location's value to a student now depended on consistency, not just on the average.
+- Assignment 3 (how users read it): The evaluation showed that reliability isn’t an intuitive concept for users, and that change across time is hard to read even when all the data is visible.
+- Assignment 4 (precise answers): The coordinated dashboard allowed us to answer our questions with specific numbers across locations, times, and weekdays (Findings 1-3)/
+
+#### **Patterns That Challenged Our Assumptions**
+1. **No location escaped having a midday dip:** In assignment 2, we saw that occupancy peaked around 1PM overall, and we expected some spaces to act as a fallback during that peak. Instead, all six locations reached their lowest mean availability at 1PM. Even the Quiet lounge, which we thought of as a good backup space, drops to 9.10%. This changed the question from “where is it empty at noon?” to “which location drops the least?” The answer is the 1st Floor CS Study Lounge, which keeps 56.63% availability at 1PM.
+
+2. **Similar averages can hide very different reliability:** Our assignment 2 bar ranking placed Sandella Cafe and the 4th Floor Study Lounge in the same middle tier. The final dashboard shows nearly identical means (56.16% and 57.53%) but very different standard deviations (29.70 vs 15.86 percentage points). A moderate average had looked like a moderately safe choice, but for Sandella Cafe it is not.
+
+3. **Much of the high variability follows a predictable daily pattern:** Our reliability measure, defined in assignment 2, treats all variability as unreliability. The line chart showed that the two most variable locations, the Quiet lounge and Sandella Cafe, follow a regular daily cycle: high availability at 9AM, a steep drop at 1PM, and a recovery above their morning levels by 5PM (73.31% and 85.93%). Because standard deviation is calculated across all times, a large share of their variability likely comes from time of day rather than from unpredictable day to day changes. For a student who knows what time it is, these spaces may be more predictable than the scatterplot alone suggests. This is a limitation of how we defined reliability. A future version could measure variability within each time slot across days.
+
+4. **Whether “quiet” means “hard to find a seat” depends on the time:** Assignment 2 suggested that the quietest space was also the hardest place to find a seat. The temporal view shows that this is true at midday (9.10% at 1PM), but not in the morning or late afternoon, when the Quiet lounge’s availability is above 70%.
+
+5. **The best location is stable across weekdays, but the worst are not:** The 1st Floor CS Study Lounge had the highest availability on every weekday. The lowest-availability location changed from the Quiet lounge (Monday through Thursday) to the Lobby Area (Friday), suggesting that low availability depends more on the day than high availability does.
+
+#### **Summary**
+
+Over the semester, our project moved from describing study spaces to supporting a decision of where should a student go, and at what time? Each stage reduced granularity and increased comparability. We recorded fewer attributes, normalized seat counts into rates, and replaced spatial sketches with charts built on common scales. The assignment 3 evaluation then shaped how the final views should be combined. Our understanding of the CDRLC changed in the same way. Averages first suggested a simple ranking of spaces, adding variability showed that averages can be misleading, and the temporal view showed that some of that variability is a predictable daily rhythm rather than unpredictability.
+
+
 # Task 4: Development Process and Individual Contributions
 
 ## Technical Challenges
@@ -373,224 +399,118 @@ We also kept the study’s limitations in mind. With just twelve participants an
 
 **Why It Was Challenging:** The dashboard uses linked selection, so a location selected in one visualization should also be highlighted in the other. However, the temporal chart is made up of separate markers joined by lines, and Poltly's selection works on individual data points. The line segments between markers are not data points, so they cannot be selected. Making selection easier without selecting nearby points by accident was difficult.
 
-**Approaches and Resolution:** I experimented with adjusting the chart's interaction settings to make selecting data points easier. In particular, I increased the click-distance setting to allow slightly more pointer movement while registering a click. However, this did not make the entire connecting line selectable. I also found that making the interaction more forgiving could increase the likelihood of accidentally selecting nearby points, especially when markers from different locations were close together. I ultimately retained point-based selection rather than introducing potentially inaccurate interactions. I also added instructions in the dashboard explaining that users should click a marker rather than the connecting line.
+**Approaches and Resolution:** I experimented with adjusting the chart's interaction settings to make the markers easier to hit. The chart already used 'hovermode="closest"' with hoverdistance=30', which sets how many pixels away the pointer can be from a marker and still register it. The markers were drawn at size 8, which controls how large they appear. I also added 'clickDistance=10' to the chart configuration to give the pointer more room to move while still counting as a click. None of these setting smade the connecting line selectable, because the settings act on the five markers per location and the line has nothing to select. A more forgiving setup also made it more likely that markers from different locations would be selected by accident when they were close together. I ultimately retained point-based selection instead of adding a less accurate interaction, and I added instructions to  the dashboard explaining that users should click a marker rather than the connecting line.
 
 **Remaining Limitation:** 
-Although increasing the click-distance setting made the interaction more forgiving, it did not allow users to select a location by clicking anywhere along its connecting line. Users must still click directly on one of the five markers to trigger linked selection. The dashboard instructions help communicate this requirement, but the selection behavior remains a limitation of the current implementation.
+Users must still click directly on one of the five markers to trigger linked selection. The dashboard instructions help explain this, but the behavior is still a limitation of the current implementation.
 
-**What I Learned:** This experience showed me that making an interactive chart easier to use involves balancing accessibility and selection accuracy. Increasing interaction sensitivity does not necessarily improve the user experience if it also increases the likelihood of unintended selections.
+**What I Learned:** Making an interactive chart easier to use involves balancing ease of selection against accuracy. Increasing interaction sensitivity does not necessarily improve the user experience if it also increases unintended selections.
 
 **Supporting Evidence:**
 
-The temporal visualization uses markers to represent the five individual time periods, with connecting lines showing changes in availability throughout the day. However, the chart's selection interaction is based on individual data points rather than the entire line. As a result, users must click directly on a marker to select a study location.
+The temporal chart uses markers for the five time periods and connecting lines to show how availability changes through the day. Selection interaction is based on the markers, so users must click directly on a marker to select a location.
 
 ![Challenge 1 Pic 1](Visualizations_4/challenge_1_pic_1.png)
+**Figure 28.** Temporal Availability Line Chart, where selection works on the markers but not on the connecitng lines.
 
-I experimented with the chart's interaction settings, including adjusting its hover behavior and click-distance configuration, to make selecting data points easier. However, these settings did not make the entire connecting line selectable. Increasing the sensitivity also risked making it easier to select nearby points unintentionally. I therefore retained point-based selection rather than introducing potentially inaccurate interactions. A technical clarification: hoverdistance=30 controls hover proximity, while clickDistance=10 controls the maximum pointer movement allowed for an interaction to count as a click. Neither directly expands the clickable area around a marker. Your marker size of 8 controls its displayed size.
+These are the itneraction settings I tried in the temporal chart. None of them made the line itself selectable.
+
+```python
+# pointer distance for registering a marker
+fig2.update_layout(hovermode="closest", hoverdistance=30)
+#  displayed marker size   
+fig2.update_traces(marker=dict(size=8))  
+# click-distance setting                    
+st.plotly_chart(fig2, ..., config={"clickDistance": 10})     
+```
 
 ![Challenge 1 Pic 2](Visualizations_4/challenge_1_pic_2.png)
+**Figure 29.** Testing the hover and click-distance settings on the temporal line chart.
 
 ![Challenge 1 Pic 3](Visualizations_4/challenge_1_pic_3.png)
-
-Since the selection limitation remained, I added instructions to the dashboard explaining how users should interact with the temporal chart. This does not eliminate the limitation, but it helps users understand that they must select one of the five markers rather than the connecting line.
+**Figure 30.** Result of the interaction settings, which still did not allow selection along the connecting line.
+ 
+Because the limitation remained, I added instructions to the dashboard's "How to use this dashboard" section. They do not remove the limitation, but they tell users to select one of the five markers rather than the line.
 
 ![Challenge 1 Pic 4](Visualizations_4/challenge_1_pic_4.png)
-
+**Figure 31.** Dashboard instructions explaining that a location is selected by clicking a marker in the temporal chart.
+ 
 ### Challenge 2: Maintaining Consistent Colors Across Visualizations
-**Problem:** Another challenge was maintaining consistent colors and location ordering across the two visualizations. Initially, the same study location could appear in different colors in the scatterplot and temporal line chart. For example, the 2nd Floor CS Study Lounge Quiet appeared in one color in the scatterplot but a different color in the temporal chart. Additionally, the study locations appeared in different orders in the legends of the two charts. This made it more difficult to identify and follow the same location when comparing the visualizations.
 
-**Why It Was Challenging:** The dashboard uses two separate Plotly charts, and relying on their default color assignments and category ordering did not guarantee consistency between them. Since both charts represent the same six study locations, differences in colors and legend ordering could cause confusion when interpreting the visualizations and following linked selections.
+**Problem:** The same study location could appear in different colors in the scatterplot and temporal line chart. For example, the 2nd Floor CS Study Lounge Quiet was one color in the scatterplot and a different color in the line chart. The locations also appeared in a different order in each chart's legend. This made it harder to find and follow the same location across the two views.
 
-**Approaches and Resolution:** To address these issues, I created an explicit color mapping that assigns a specific color to each study location. I applied the same mapping to both visualizations using Plotly's color_discrete_map parameter. I also defined a shared location_order and applied it to both charts through the category_orders parameter. This ensured that each location retained the same color and appeared in the same order across both visualizations.
+**Why It Was Challenging:** The dashboard uses two separate Plotly charts, and relying on their default color assignments and category ordering did not guarantee that they would match. Both charts show the same six study locations, so any mismatch in color or legend order made comparisons and linked selection harder to follow.
 
-**What I Learned:** I learned that visual consistency across multiple charts should be explicitly controlled rather than relying on default chart behavior. Defining shared color mappings and category ordering makes it easier for users to recognize and follow the same categories across visualizations, reducing potential confusion when comparing information.
+**Approaches and Resolution:** I created an explicit color mapping that assigns a one color to each study location and applied it to both charts with Plotly's color_discrete_map parameter. I also defined a shared location_order and applied it to both charts with category_orders parameter. Each location now keeps the same color and legend position in both visualizations.
+
+**Remaining Limitation:** The colors and order are hard-coded for the current six locations. Adding or renaiming a location requires editing the shared dictionary, and the name must match the data exactly. A name that does not match is not flagged. Plotly assigns it a default color instead, so the consistency would break without any error. For example, the dataset uses "4th Floor Study lounge" with a lowercase "l", and the mapping uses the same spelling. Each chart also still has its own legend, so users see the same six entries twice.
+
+**What I Learned:** Visual consistency across multiple charts should be explicitly controlled rather than relying on default chart behavior. Shared color mappings and category ordering makes it easier to recognize the same categories in different views and reduces confusion when comparing them.
 
 **Supporting Evidence:**
 
-The original Study Space Reliability Scatterplot shows the initial color assignments and legend ordering before consistent mappings were implemented. The 1st Floor Sandella Cafe is selected to make its assigned color visible.
+The original Study Space Reliability Scatterplot shows the initial color assignments and legend ordering before any mappings was applied. The 1st Floor Sandella Cafe is selected to make its assigned color easy to see.
 
 ![Challenge 2 Scatterplot](Visualizations_4/challenge_line_chart_color.png)
+**Figure 32.** Original Study Space Reliability Scatterplot with the 1st Floor Sandella Cafe selected, before consistent colors were applied.
 
 The original Temporal Availability Line Chart shows the same selected study location. Comparing the two screenshots reveals that the location appeared in a different color and legend position across the visualizations, making it harder to follow the same location between charts.
 
 ![Challenge 2 Temporal Line Chart](Visualizations_4/challenge_scatterplot_color.png)
+**Figure 33.** Original Temporal Availability Line Chart with the same location selected, showing a different color and legend position.
 
-To resolve both inconsistencies, I defined a shared location_colors dictionary that assigns a specific color to each study location and a consistent location_order that determines how locations appear in the charts. I then applied these settings to both visualizations using Plotly's color_discrete_map and category_orders parameters. This ensures that each study location maintains the same color and appears in the same legend order across both charts, making it easier for users to identify and compare locations.
+To fix both problems, I defined a shared `location_colors` dictionary and a `location_order` list, then applied them to both charts.
+ 
+```python
+fig  = px.scatter(..., color="location", category_orders={"location": location_order},
+                  color_discrete_map=location_colors)
+fig2 = px.line(...,    color="location", category_orders={"location": location_order, "time": time_order},
+                  color_discrete_map=location_colors)
+```
 
 ![Challenge 2 Pic 1](Visualizations_4/challenge_2_pic_1.png)
+**Figure 34.** Dashboard after applying the shared color mapping and legend order (view 1 of 3).
 
 ![Challenge 2 Pic 2](Visualizations_4/challenge_2_pic_2.png)
+**Figure 35.** Dashboard after applying the shared color mapping and legend order (view 2 of 3).
 
 ![Challenge 2 Pic 3](Visualizations_4/challenge_2_pic_3.png)
+**Figure 36.** Dashboard after applying the shared color mapping and legend order (view 3 of 3).
 
 ## Team Contributions
 
-### Assignment 1
-#### **Both (Pertains to Task 1)**
-- Brainstormed the project idea
-- Contributed together on project topic description, questions, and attributes
-- Planned, executed, and collected notes on the pilot test
-- Revised the post-pilot data dictionary
-- Met with the professor to review our topic and attributes
-- Created the final data dictionary
-- Splitted data collection roughly 50/50 on Google Calendar (https://calendar.google.com/calendar/u/0?cid=YjE2YTU3M2UyNDFhZTBmNTMzMTZkODcwYTdhYjYzZDBlMDYwMmFlOTk1NTNkOTZmNWZkMWNkNzM3MWQ1NGFjZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t)
-- Wrote about what the observe and why, four initial domain questions, and our proposed data collection process
+Both team members contributed to every assignment. The table below shows who led each part of the work.
 
-#### **Michelle**
-- Walked to each location and counted the number of chairs and collected information on the types of seatings
-- Task 2 (Wrote about the pilot and data collection findings)
-- Task 3 (Described the actual data collection process, limitaions & bias, abstraction & reflection process and initial domain questions)
-- Task 5 (Created and described 3 sketches)
-- Task 7 (Wrote about the collaboration process)
-
-#### **Elizabeth**
-- Task 2 (Revised the pilot and data collection findings)
-- Task 3 (Revised the domain questions)
-- Task 4 (Created 4 task abstractions)
-- Task 5 (Created and described 3 sketches)
-- Task 6 (Summarized the group's designs)
-
-### Assignment 2
-#### **Michelle**
-- Task 3 (Revised some paragraphs)
-- Task 4 (Implemented 1 visualization and described it)
-- Task 5 (Wrote about 1 visualization that could benefit from interactions)
-- Task 7 (Wrote about our current design)
-
-#### **Elizabeth**
-- Task 1 (Created improved questions)
-- Task 2 (Cleaned and prepared the data)
-- Task 3 (Created 4 exploratory visualizations and described their purposes)
-- Task 4 (Implemented 2 visualizations and described them)
-- Task 5 (Wrote about 2 visualizations that could benefit from interactions)
-- Task 6 (Implemented interactions for 2 visualizations in iterations)
-
-### Assignment 3
-#### **Michelle**
-- Task 2 (Created the counterbalancing plan, evaluation variables & measurements, script & evaluation plan, set up 4 Google Forms, organized participants and handled scheduling, and conducted the pilot test)
-- Task 3 (Conducted the evaluation study and the write-up)
-
-#### **Elizabeth**
-- Task 1 (Implemented the static and interactive visualizations and created the write-up)
-- Task 2 (Created the evaluation question, hypothesis, analytical task set and answers, evaluation variables & measurements, revised the script and evaluation plan)
-- Task 3 (Revised the pilot evaluation summary)
-- Task 4 (Cleaned and prepared the evaluation data, created visualizations for analysis, analyzed the findings, and discussed the evaluation question & hypothesis)
-- Task 5 (Wrote the reflection and recommendations)
-
-### Assignment 4
-#### **Michelle**
-- Task 3 (Wrote about the evolution of the project)
-- Task 4 (Created the contributions)
-- Extra Credit
-
-#### **Elizabeth**
-- Task 1 (Coded the final system, created the set-up and code instructions, and provided details on its functionalities and improvements)
-- Task 2 (Wrote about 3 findings, analyzed the findings, and provided evidence)
-- Task 4 (Wrote about the 2 technical challenges, provided evidence of challenges, and revised the contributions)
-
-
-
-### I'm not sure what to do with these:
-
-- Michelle added task details set up and headers 9/22
-- Michelle worked on task 1. description of what's desired to observe and why. and four initial domain questions
-- Elizabeth revised task 1 description 10/3
-- Elizaeth revised task 1 domain questions 10/03
-- E included  of task 1 data collection process 10/03
-- E created task 1 initial data dictionary 10/03
-- M added pilot collection and key findings and attributes and types 10/03
-- Michelle added collection protocl and timing and pilot observations and issues found and revisions and professor consultation portions 10/03
-- Michelle added task 2 and pilot collection data csv. - inspecific added location id issue, enclosed study rooms, movable furnitures, types of spaces, seating types, more reiviosn and professor consultation, notes and eddited attributes and added collection strategy 10/03
-- E updated both data dictionaries
-- M done task 3 and added data description and domain questions. dataset overview and collection process. limitations and biases. abstractions and process reflection. refined domain questions.
-- M adjusted format
-- E added cleaned data csv files.
-- M added pics (first floor cs study pic, first floor in front of stairs area, 2nd floor study area, pictures)
-- E revised task 2
-- E revised 1st half of task 3 and domain questions
-- E includede task 4
-- M visualization 
-- E visualization  + typo fixes
-- E revised abstract task 2
-- M summarized pictures Average dB pie colors.jpeg`,   **Reflection:**, differentiation, **Marks & Visual Channels:**, **Attributes Represented:** and same for .\Visualizations\Occupancy and Temporal Data.jpeg` and same for  `.\Visualizations\Occupancy and weather conditions.jpeg`
-- M worked on collaboration process for task 7
--E fixed observation statement 10/04
-- E uploaded more vis sketches and revised some questions
-- E sketches and summary
-- E embedded Michelle's sketches
-- E revised sketch 1 + summary
-- E task 6
-- E revised task 1
-- E added links to dataset
-- E clean up
-- E added task 7 notes for michelle
-- M task 5 visualization sketches additions what the domain question it answers + reformat
-- E prep hw 2 (10/23)
-- E task 1 response
-- E started task 2
-- E transform data,  fixed inconsistent values, and saved the data
-10/24
-- E included description and reasoning behind data transformations
-- E embedded tsak 2 file links
-- E created first task 3 vis and updated file convention
-- E added task 3 pic
-- M exploratory analysis for task 1 revisit data and questions.  and added task 2 prepare the data
-- M noise level vs seat availability data exploration code
-- M prepare the data task 2 added smth
-- M udpated exploratory vis + padding
-- M explaination and what's seen in exploratory vis 2
-- M explaination and what's seen in exploratory vis 1
-- M added img + more code (10/25)
-- M exploratory vis 3 info
-- M added to ## Exploratory Visualization 1 and code for counfounding variable
-- 10/25 M heatmap creation based off elizabeth's previous drawing for assignment1
-- M # Task 4: Implement Visualization Alternatives ## Visualization #1 info
-- E fixed csv file paths
-- E embedded task 4 vis 1
-- E created task 4 vis 2
-- E added task 4 vis 2 descrip
-- E created task 4 vis 3
-- M added ‎Notebooks/Task_3_Data_Exploration.ipynb code
-- 10/25 M added/edited to # Task 3: Explore the data ## Exploratory Visualization 1
-- M added to exp vis 2 paragraph
-- M update explaination of exploratory visualization 1
-- Mupdate exp. vis. #2 answer 10/25
-- E added task 5 vis 2 rationale
-- E added vis 2 interaciton
-- E updated vis 2 + more interactions 10/25
-- E 11/6 interactive vis
-- E static plots 11/6
-- E included iterations for task 6 vis 2 10/25
-- E included task 5 vis 3 explanation + reasoning
-- M task 3 number 3 correct traffic understanding
-- E tsak 6 vis 3 stuff
-- M visualization images
-- E format changes
-- M exporatory vis 3 description
-- E vis ref for task 3
-- M heat map vis 1
-- M interaction vis 1
-- M Exploratory vis 4
-- M seat availability code
-- M exploratory vis 4 paragraph
-- M task 7 current design paragraph
-- 11/03 formatted file and included notes
-11/06
-- E fixed hvoer info 
-- E made poitns smaller
-- E included task 1 write up
-- E added task 1 ref link
-- E added package info
-- E task 2 ideas
-- end of 11/06
-- M add import
-- M study scripts
-- E question hypothesis and tasks
-- M text  msg to send
-- E fix task 2 format + updatred task 2 question
-- m participant counterbalancing organizaiton
-- E revised static plot
-- E more static vis fixes + updated interactive vis
-
+#### Assignment 1: Observation and Data Collection Plan
+ 
+| Type of Work | Both | Michelle | Elizabeth | Evidence |
+|:---|:---|:---|:---|:---|
+| **Implementation** (data collection and dataset) | Planned and ran the pilot test and took notes; split data collection roughly 50/50 using a [shared Google Calendar](https://calendar.google.com/calendar/u/0?cid=YjE2YTU3M2UyNDFhZTBmNTMzMTZkODcwYTdhYjYzZDBlMDYwMmFlOTk1NTNkOTZmNWZkMWNkNzM3MWQ1NGFjZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t); both entered observations in the spreadsheet | Walked to each location to count chairs and outlets and record seating types; created the collection calendar; wrote the pilot protocol and timing; created the pilot dataset and the final dataset; added photos of the study areas | Prepared the cleaned data files and added the dataset links to the report | `Data/`, `Visualizations_1/` |
+| **Analysis** (design and abstraction) | Met with the professor to review the topic and attributes; revised the post-pilot data dictionary and created the final data dictionary | Created three visualization sketches and a refined sketch; wrote each sketch's marks, channels, attributes and the domain question it answers | Created the initial data dictionary; wrote the four task abstractions; created three visualization sketches and a refined sketch | `Visualizations_1/` |
+| **Documentation** | Brainstormed the project idea; wrote the topic description, domain questions and attributes | Wrote the initial observation description and domain questions; pilot findings and issues (Task 2); data description, limitations and biases, abstraction reflection and refined domain questions (Task 3); sketch summaries (Task 5); collaboration process (Task 7) | Revised the observation description and domain questions, the pilot findings and the first half of Task 3; wrote the design summary (Task 6); embedded the sketches; formatting and clean-up | `Assignment_1.md` |
+ 
+#### Assignment 2: Exploration and Visualization Alternatives
+ 
+| Type of Work | Michelle | Elizabeth | Evidence |
+|:---|:---|:---|:---|
+| **Implementation** | Heatmap of occupancy by weekday and time (Visualization 1); noise vs. seat availability code, the traffic-level confounder and the seat availability chart in the exploration notebook | Merged the weather and study data, derived the new attributes, fixed the data-entry typos and saved `transformed_study_data.csv`; first exploratory chart and file naming convention; scatterplot (Visualization 2) and ranked bar charts (Visualization 3); hover, quadrant and consistent-color iterations for Visualizations 2 and 3; added the newly collected data | `Notebooks/Task_2_Data_Prep.ipynb`, `Notebooks/Task_3_Data_Exploration.ipynb`, `Notebooks/Vis_1.ipynb` to `Vis_3.ipynb`, `Data/transformed_study_data.csv`  |
+| **Analysis** | Explained what the exploratory visualizations show; corrected the traffic-level interpretation; proposed interactions for Visualization 1 | Wrote the four revised domain questions; described the exploratory visualizations and revised the descriptions of the plots; explained the rationale and interactions for Visualizations 2 and 3 | `Notebooks/`  |
+| **Documentation** | Embedded the figures next to their descriptions and revised Task 3; Visualization 1 write-up; current design summary (Task 7) | Task 1 questions; Task 2 data preparation and the reasoning behind the transformations; Visualization 2 and 3 write-ups; Task 6 iterations; file links and path fixes | `Assignment_2.md`, `Visualizations_2/` |
+ 
+#### Assignment 3: Interaction and Evaluation
+ 
+| Type of Work | Michelle | Elizabeth | Evidence |
+|:---|:---|:---|:---|
+| **Implementation** | Set up the four Google Forms, participant IDs and meeting times; organized the counterbalancing groups; wrote the study scripts and participant message; collected data from all participants | Built the static and interactive visualizations in Plotly (time dropdown, hover details, point sizing, package information); cleaned and prepared the evaluation data | `Notebooks/Assignment_3.ipynb`, `Data/evaluation_results_cleaned.csv`  |
+| **Analysis** | Created the counterbalancing plan; ran the pilot evaluation and the adjustments it required; created the study questions | Reviewed the study questions; wrote the evaluation question, hypothesis, task sets and expected answers; defined variables and measurements; analyzed accuracy, completion time and task-level results; wrote the evaluation discussion and reflection | `Notebooks/Quantitative_Vis_Analysis.ipynb`, `Visualizations_3/`|
+| **Documentation** | Evaluation plan and script (Task 2); evaluation write-up (Task 3) | Visualization write-up (Task 1); evaluation design write-up (Task 2) and the revised script; pilot evaluation summary; quantitative analysis (Task 4); reflection and recommendations (Task 5) | `Assignment_3.md` |
+ 
+#### Assignment 4: Visual Analytics Interface
+ 
+| Type of Work | Michelle | Elizabeth | Evidence |
+|:---|:---|:---|:---|
+| **Implementation** | Extra credit and its clustering code | Coded the final Streamlit dashboard: reliability scatterplot, temporal line chart, linked selection, weekday filter and shared color mapping; wrote the setup and run instructions | `Assignment_4/app.py`, `Assignment_4/README.md` |
+| **Analysis** | Ran and evaluated the K-Means clustering analysis across different cluster counts and availability/variability features to group the six study locations and compare cluster assignments | Investigated the data and wrote three findings with the supporting analysis and evidence | `Visualizations_4/` |
+| **Documentation** | Evolution of the project (Task 3); first draft of the contributions (Task 4) | Interface description (Task 1); findings (Task 2); technical challenges and evidence (Task 4); revised contributions | `Assignment_4.md` |
 
 ## Extra Credit: Automated Reliability Clustering & Parameter Control
