@@ -349,20 +349,29 @@ The pilot evaluation with two participants was itself an early finding: neither 
 
 The results ultimately didn’t support our hypothesis. Participants were less accurate, slower, and slightly less confident with the interactive visualization. The accuracy gap came almost entirely from the quantitative difference task, while the temporal change task was equally difficult in both conditions at 58.30%. Interactive completion times were also much more spread out, with several participants taking more than two minutes longer than they did with the static version.
 
+#### **How the Results Shaped Assignment 4**
 
+We did not take these results as “interaction is worse.” Instead, we determined that interaction that hides the information needed for a comparison makes the comparison harder. The dropdown forced participants to switch views and remember values from one time period while looking at another. The static version performed better because everything a participant needed to compare was visible at once. This principle guided our assignment 4 decisions:
 
+| Assignment 3 Result | Assignment 4 Design Decision |
+|:---|:---|
+| Quantitative difference accuracy dropped from 83.3% (static) to 41.7% (interactive) when users had to switch between filtered views | Time is no longer a filter. The temporal line chart shows all five time periods at the same time. |
+| Temporal change accuracy was only 58.3% in both conditions | The line chart's connecting lines show change between times directly instead of requiring users to compare separate views. |
+| Interactive completion times were longer (159.1 s vs. 112.3 s mean) and more variable (SD 80.7 s vs. 48.9 s) | Linked selection and consistent colors let users follow one location across both charts without searching for it in each one. |
+| Lower confidence (5.9 vs. 6.5) and repeated confusion about reliability | Four descriptive quadrant labels and a "How to use this dashboard" guide explain the encoding inside the dashboard. |
+| Filtering itself was not the problem; hiding the compared values was | The weekday filter remains, because it narrows the analysis context without hiding times or locations. |
 
-
-Mention somewhere how we incorporated a similar version of Exploratory Visualization #1 from Assignment 2 into the final system (AKA the temporal line chart part of the new system) to better support the scatterplot
+We also kept the study’s limitations in mind. With just twelve participants and only six locations, the results point to a design direction rather than prove that one design is better. The assignment 4 dashboard has not yet been formally evaluated, so whether these changes improve accuracy and speed remain yet to be tested.
 
 # Task 4: Development Process and Individual Contributions
 
 ## Technical Challenges
 
 ### Challenge 1: Selecting Locations in the Temporal Line Chart
-**Problem:** One challenge involved selecting study locations in the temporal line chart. Users need to click directly on one of the five data points (markers) to select a location. Clicking elsewhere along the connecting line does not select that location. This made the interaction less intuitive because users might naturally expect to click anywhere on a line.
 
-**Why It Was Challenging:** The dashboard uses linked selection, meaning a location selected in one visualization should also be highlighted in the other. However, the temporal chart uses separate markers connected by lines, and its selection behavior is based on individual data points. Making selection easier without causing unintended selections of nearby points was difficult.
+**Problem:** Selecting a study location in the temporal line chart was less intuitive than in the scatterplot. Users must click directly on one of a location's five markers, and clicking anywhere else along the connecting line does not select that location. Many users would naturally expect to click anywhere on a line.
+
+**Why It Was Challenging:** The dashboard uses linked selection, so a location selected in one visualization should also be highlighted in the other. However, the temporal chart is made up of separate markers joined by lines, and Poltly's selection works on individual data points. The line segments between markers are not data points, so they cannot be selected. Making selection easier without selecting nearby points by accident was difficult.
 
 **Approaches and Resolution:** I experimented with adjusting the chart's interaction settings to make selecting data points easier. In particular, I increased the click-distance setting to allow slightly more pointer movement while registering a click. However, this did not make the entire connecting line selectable. I also found that making the interaction more forgiving could increase the likelihood of accidentally selecting nearby points, especially when markers from different locations were close together. I ultimately retained point-based selection rather than introducing potentially inaccurate interactions. I also added instructions in the dashboard explaining that users should click a marker rather than the connecting line.
 
