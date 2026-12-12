@@ -229,7 +229,23 @@ The final dashboard centers on two questions: which locations are reliable for f
 | Which spaces provide the studying quality I want? | Which study spaces are best suited for focused, distraction-free studying? | Are the quietest study spaces also the hardest spaces to find a seat? | Explored in Assignment 2 (ranked bar charts), but was not added in the final dashboard |
 | Which study spaces best fit different study activities? | How does the popularity of different stuyd spaces change? | How do occupancy patterns vary across location, time of day, and day of week | Main question: Findings 2 and 3 (temporal line chart, weekday filter), reframed around availability |
 
+#### How the Data Evolved
 
+Our initial data collection plan used 23 attributes, 14 locations, and hourly visits from 9AM to 6PM over five weekdays. The pilot collection on September 17, 2026 showed that this plan wasn’t workable. Covering every designated study spot on Floors 1 to 5 took one person about 30 minutes, and several attributes couldn’t be recorded consistently by both people collecting. Our professor also advised us to collect more observations and record fewer attributes. So we made the following revisions:
+
+| Pilot Problem | Revision | Effect on the Data | 
+|:---|:---|:---|
+| We initially set location IDs for each location and having to cross-reference location IDs slowed down the collection process because we also wrote the IDs on a separate sheet | Instead we wrote location descriptions directly on the same collection sheet | This allowed faster collection with fewer errors of the wrong location ID |
+| Students moved chairs between tables and areas | We merged adjacent areas into larger study area| Counts stayed stable unless chairs left a study area completely |
+| Detailed seating types were hard to standardize | We replaced them with people count and open seating count | 23 attributes were reduced to 8 |
+| Bookable study rooms, office hour areas, and floors three and five added little value | We removed them from the study due to the study rooms needing to be booked and only accessible to Computer Science students, the office hour areas being for the corresponding classes, and lastly the third and fifth floor had only one small study area | 14 locations were reduced to 6 open/shared zones |
+| Hourly collection didn't fit into our schedules | We collected every other hour over more weeks | 5 fixed time slots (9AM, 11AM, 1PM, 3PM, 5PM) |
+
+We also set observation rules to keep the collections consistent: chairs holding belongings counted as occupied unless there was an owner next to it, and couch capacity was based on the circles and stitched seat segments. These rules helped us produce consistent findings.
+
+In assignment 2, we prepared the data in Pandas. We merged the weather and study data on date and time, then we derived the capacity, occupancy rate, availability rate, day of week, and traffic level. Checking capacity's summary statistics showed that there was an unusually high maximum for the 1st Floor CS Study Lonuge. We looked into it and fixed the data-entry typos. We also removed observations taken outside of the five final time slots and saved the result as `transformed_study_data.csv`.
+
+The most notable of these transformations
 ## 4. Development Process and Individual Contributions
 
 ### Technical Challenges
