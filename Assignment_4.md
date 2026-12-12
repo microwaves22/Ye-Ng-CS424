@@ -210,6 +210,15 @@ Along the process of our four assignments, our project narrowed from a broad que
 | Assignment 3 | Does temporal filtering improve reliability analysis? | Evaluation results from 12 participants | Static small multiples vs. interactive time drop down and hovering | Hypothesis-driven user study |
 | Assignment 4 | Reliability, daily availability patterns, weekday consistency, Same transformed data set, aggregated by location, time, and weekday in the dashboard | Coordinated Streamlit dashboard with linked selection and weekday filter | Assignment 3 evaluation results contributed towards these adjustments
 
+Assignment 1: questions were shaped by what we could record.
+We wrote the original questions before collecting any data, and two of them were dependent on information we later stopped recording. The amentities question relied on attributes like nearby outlets, window access, and detialed seating types, which the pilot and professor feedback showed were too granular to record consistenly. We replaced it with a weather question because weather condition and temperature were still being collected. We also rewrote "studying quality" as "focused, distraction-free studying" so that it could be answered with measurable attributes (noise level and occupancy) instead of a personal judgment.
+
+Assignment 2: questions were shaped by what the data could answer
+Once we started exploring, we changed the questions again to match the attributes that actually supported analysis. The weather question became a comparison of high-traffic and low-traffic spaces, using a traffic level attribute we derived during data preparation. The distraction-free question also became a more testable relationship between noise and seat availability. The popularity question changed and included day of week once we derived that attribute from the data.
+
+Assignment 4: a more specific final focus
+The final dashboard centers on two questions: which locations are reliable for finding a seat, and how availability changes across times of day and weekdays. Our main visualization had been built, refind, and evaluated around these questions in Assignments 2 and 3. They're also the question that a student can act on more directly when choosing hwere to go. The noise and traffic questinos contribute to our understanding of the spaces in assignment 2, but the final dashboard doesn't use them.
+
 ### Evolution of Questions and Data
 
 #### How the Domain Questions Evolved
