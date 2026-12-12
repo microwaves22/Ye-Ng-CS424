@@ -1,6 +1,9 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
 
 
 # Application state
@@ -51,13 +54,21 @@ with st.expander("How to use this dashboard"):
           and variability across study locations.
         - **Temporal line chart:** Examine how availability changes
           throughout the day.
-        - **Weekday filter:** Update both visualizations to examine
-          a specific weekday or all weekdays.
+        - **Weekday filter:** Update the visualizations, including the
+          clustering section, to examine a specific weekday or all weekdays.
         - **Linked selection:** Click a data point (marker) in either
           chart to highlight that location in both visualizations.
           In the temporal chart, click one of the five markers
           rather than the connecting line.
         - **Clear selection:** Restore all locations to full visibility.
+        - **Reliability clustering (extra credit):** Scroll to the bottom
+          to see K-Means groups of the six locations. Use the sidebar to
+          change the number of clusters (k), choose whether to cluster on
+          variability or midday drop, and turn feature standardization
+          on or off.
+        - **Silhouette score:** Higher values mean locations sit closer
+          to their own cluster than to others. With only six locations,
+          treat clusters as exploratory.
         - **Hover:** View additional details and observation counts.
         """
     )
@@ -117,6 +128,31 @@ st.sidebar.caption(
 if st.sidebar.button("Clear Location Selection"):
     st.session_state.selected_location = None
 
+# Clustering controls (extra credit portion)
+FEATURES_STD = "Mean availability + Std dev"
+FEATURES_DROP = "Mean availability + Midday drop (9 AM minus 1 PM)"
+
+
+st.sidebar.header("Clustering (Extra Credit)")
+
+k_clusters = st.sidebar.slider(
+    "Number of clusters (k)",
+    min_value=2,
+    max_value=4,
+    value=3
+)
+
+feature_choice = st.sidebar.radio(
+    "Cluster locations on:",
+    [FEATURES_STD, FEATURES_DROP]
+)
+
+standardize = st.sidebar.checkbox(
+    "Standardize features",
+    value=True,
+    help="Rescales each feature to mean 0 and standard deviation 1 so "
+         "neither feature dominates the distance calculation."
+)
 
 # Reliability scatterplot
 
@@ -346,4 +382,152 @@ st.plotly_chart(
     config={"clickDistance": 10}
 )
 
+# Automated reliability clustering (extra credit)
+st.header("Automated Reliability Clustering")
+st.write(
+    "K-means groups of the six locations. Use the sidebar to change "
+    "k, the features, and standardization. Respects the weekday filter."
+)
 
+short_names = {
+    "1st Floor Sandella Cafe": "Sandella Cafe",
+    "1st Floor Lobby Area": "Lobby Area",
+    "1st Floor CS Study Lounge": "1F CS Lounge",
+    "2nd Floor CS Study Lounge Collaborative": "2F Collaborative",
+    "2nd Floor CS Study Lounge Quiet": "2F Quiet",
+    "4th Floor Study lounge": "4F Lounge",
+}
+
+# Midday drop: mean availability at 9 AM minus mean availability at 1 PM
+by_time = temporal.pivot_table(
+    index="location", columns="time", values="mean", observed=True
+)
+midday_drop = (by_time["9 AM"] - by_time["1 PM"]).rename("drop").reset_index()
+
+cluster_df = reliability.merge(midday_drop, on="location")
+cluster_df["short"] = cluster_df["location"].map(short_names)
+
+if len(cluster_df) <= k_clusters:
+    st.warning("Not enough locations in the current filter to form this many clusters.")
+    st.stop()
+
+y_col = "std" if feature_choice == FEATURES_STD else "drop"
+y_label = (
+    "Availability Std Dev (pp)"
+    if feature_choice == FEATURES_STD
+    else "Midday Drop, 9 AM - 1 PM (pp)"
+)
+features = ["mean", y_col]
+
+X = cluster_df[features].to_numpy()
+X_scaled = StandardScaler().fit_transform(X) if standardize else X
+
+# Cluster for every k so the silhouette scores can be compared
+labels_by_k = {}
+silhouette_by_k = {}
+for k in range(2, min(4, len(cluster_df) - 1) + 1):
+    labels = KMeans(n_clusters=k, n_init=10, random_state=42).fit_predict(X_scaled)
+    labels_by_k[k] = labels
+    silhouette_by_k[k] = silhouette_score(X_scaled, labels)
+
+# Order clusters from highest to lowest mean availability
+cluster_df["_raw"] = labels_by_k[k_clusters]
+order_map = {
+    raw: f"Cluster {i + 1}"
+    for i, raw in enumerate(
+        cluster_df.groupby("_raw")["mean"].mean().sort_values(ascending=False).index
+    )
+}
+cluster_df["cluster"] = cluster_df["_raw"].map(order_map)
+cluster_names = [f"Cluster {i + 1}" for i in range(k_clusters)]
+
+# Manual quadrant from the reliability scatterplot reference lines
+availability = cluster_df["mean"].ge(mean_reference).map({True: "High", False: "Low"})
+variability = cluster_df["std"].ge(std_reference).map({True: "High", False: "Low"})
+cluster_df["quadrant"] = availability + " Availability, " + variability + " Variability"
+
+st.metric("Silhouette Score", f"{silhouette_by_k[k_clusters]:.2f}")
+st.caption(
+    "Silhouette by k: "
+    + ", ".join(f"k={k}: {s:.2f}" for k, s in silhouette_by_k.items())
+)
+
+fig3 = px.scatter(
+    cluster_df,
+    x="mean",
+    y=y_col,
+    color="cluster",
+    text="short",
+    custom_data=["location"],
+    category_orders={"cluster": cluster_names},
+    color_discrete_sequence=["#1D3557", "#E76F51", "#8D99AE", "#9B5DE5"],
+    labels={"mean": "Mean Availability (%)", y_col: y_label, "cluster": "Cluster"},
+    title=f"K-Means Clusters (k = {k_clusters})",
+)
+fig3.update_traces(
+    marker=dict(size=13),
+    textposition="top center",
+    hovertemplate="<b>%{customdata[0]}</b><br>Mean: %{x:.2f}%<br>" + y_label + ": %{y:.2f}<extra></extra>",
+)
+
+centroids = cluster_df.groupby("cluster", observed=True)[features].mean().reset_index()
+fig3.add_scatter(
+    x=centroids["mean"],
+    y=centroids[y_col],
+    mode="markers",
+    marker=dict(symbol="x", size=14, color="black", line=dict(width=2)),
+    name="Centroids",
+    hovertemplate="<b>%{fullData.name}</b><br>Mean: %{x:.2f}%<br>" + y_label + ": %{y:.2f}<extra></extra>",
+)
+
+# Ring the location selected in the other charts
+selected_row = cluster_df[cluster_df["location"] == st.session_state.selected_location]
+if not selected_row.empty:
+    fig3.add_scatter(
+        x=selected_row["mean"],
+        y=selected_row[y_col],
+        mode="markers",
+        marker=dict(symbol="circle-open", size=26, color="black", line=dict(width=2)),
+        name="Selected location",
+        hoverinfo="skip",
+    )
+
+fig3.update_layout(height=550)
+st.plotly_chart(fig3, use_container_width=True, key="cluster_chart")
+
+# Cluster summary
+summary = (
+    cluster_df.groupby("cluster")
+    .agg(
+        Locations=("short", ", ".join),
+        Count=("short", "size"),
+        Mean=("mean", "mean"),
+        Std=("std", "mean"),
+        Drop=("drop", "mean"),
+    )
+    .reset_index()
+    .rename(columns={
+        "cluster": "Cluster",
+        "Mean": "Avg. Mean (%)",
+        "Std": "Avg. Std Dev (pp)",
+        "Drop": "Avg. 9 AM - 1 PM Drop (pp)",
+    })
+)
+st.subheader("Cluster Summary")
+st.dataframe(summary.round(2), hide_index=True, use_container_width=True)
+
+# Membership with manual quadrant
+membership = (
+    cluster_df.sort_values(["cluster", "mean"], ascending=[True, False])
+    [["short", "cluster", "quadrant", "mean", "std", "drop"]]
+    .rename(columns={
+        "short": "Location",
+        "cluster": "Cluster",
+        "quadrant": "Manual Quadrant",
+        "mean": "Mean (%)",
+        "std": "Std Dev (pp)",
+        "drop": "9 AM - 1 PM Drop (pp)",
+    })
+)
+st.subheader("Cluster Membership vs. Manual Quadrants")
+st.dataframe(membership.round(2), hide_index=True, use_container_width=True)

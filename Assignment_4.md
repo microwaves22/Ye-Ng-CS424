@@ -198,24 +198,24 @@ Several factors could potentially influence seat availability, such as the physi
 Further investigation could include collecting more detailed information about each study location, observing student usage patterns, and gathering feedback about students' study-space preferences. Collecting observations over a longer period would also help identify whether the patterns found in this analysis persist over time or change across different weeks or months. Furthermore, recording observations more frequently throughout the day, such as every hour instead of every two hours, could provide a more detailed understanding of how seat availability changes and capture fluctuations that may occur between the existing observation periods. These additional data could help explain why certain locations consistently have more available seating than others and provide a more comprehensive understanding of study-space usage.
 
 # Task 3: Document the Evolution of Your Project
-Along the process of our four assignments, our project narrowed from a broad question, "what makes a good study spot in the CDLRC", to a focused tool used for deciding where a student is most likely to find a seat, and when. Each part contributed to changed the next part. Pilot testing helped with simplifying what we recording, data preparation make it easy to compare location. The alternatives in assignment 2 introduced reliability as an attribute. Then, the evaluation in assignment 3 showed which interactions helped users and which got in the way. This section explain how each part of the project changed and why.
+Along the process of our four assignments, our project narrowed from a broad question, "what makes a good study spot in the CDRLC", to a focused tool used for deciding where a student is most likely to find a seat, and when. Each part contributed to changed the next part. Pilot testing helped with simplifying what we recording, data preparation make it easy to compare location. The alternatives in assignment 2 introduced reliability as an attribute. Then, the evaluation in assignment 3 showed which interactions helped users and which got in the way. This section explain how each part of the project changed and why.
 
 ### Project Timeline Overview
 | Stage | Questions | Data | Visualization Design | Cause of Change |
 |:---|:---|:---|:---|:---|
-| Assignment 1 | Four broad questions (availability, study quality, amenities, and study activites), refind after collection | 23 attributes across 14 locations, reduced to 8 attributes across 6 merged areas and 5 time slots | Hand sketches : radial clock, floor plans, calendar glyphs, circle matrix, heatmap, scatterplot | From pilot collection and the professor's feedback we revised it accordingly. Some important factors were due to limited time, duration it would take to collect data, and unneeded attributes. |
-| Assignment 2 | Reliability, noise vs. seating, occupancy patterns, high vs low. traffic | weather merged in; capacity, occupancy rate, availability rate, day of week, and traffic level derived. ALso, data-entry errors were corrected | Heatmap, reliability scatterplot, and ranked bar charts, refined with hover, quadrants, and consistent colors | Exploratory analysis of the transformed dataset contributed towards theses changes. |
+| Assignment 1 | Four broad questions (availability, study quality, amenities, and study activites), refine after collection | 23 attributes across 14 locations, reduced to 8 attributes across 6 merged areas and 5 time slots | Hand sketches : radial clock, floor plans, calendar glyphs, circle matrix, heatmap, scatterplot | From pilot collection and the professor's feedback we revised it accordingly. Some important factors were due to limited time, duration it would take to collect data, and unneeded attributes. |
+| Assignment 2 | Reliability, noise vs. seating, occupancy patterns, high vs low. traffic | weather merged in; capacity, occupancy rate, availability rate, day of week, and traffic level derived. Also, data-entry errors were corrected | Heatmap, reliability scatterplot, and ranked bar charts, refined with hover, quadrants, and consistent colors | Exploratory analysis of the transformed dataset contributed towards these changes. |
 | Assignment 3 | Does temporal filtering improve reliability analysis? | Evaluation results from 12 participants | Static small multiples vs. interactive time drop down and hovering | Hypothesis-driven user study |
 | Assignment 4 | Reliability, daily availability patterns, weekday consistency, Same transformed data set, aggregated by location, time, and weekday in the dashboard | Coordinated Streamlit dashboard with linked selection and weekday filter | Assignment 3 evaluation results contributed towards these adjustments
 
 **Assignment 1: questions were shaped by what we could record.**
-We wrote the original questions before collecting any data, and two of them were dependent on information we later stopped recording. The amentities question relied on attributes like nearby outlets, window access, and detialed seating types, which the pilot and professor feedback showed were too granular to record consistenly. We replaced it with a weather question because weather condition and temperature were still being collected. We also rewrote "studying quality" as "focused, distraction-free studying" so that it could be answered with measurable attributes (noise level and occupancy) instead of a personal judgment.
+We wrote the original questions before collecting any data, and two of them were dependent on information we later stopped recording. The amenities question relied on attributes like nearby outlets, window access, and detailed seating types, which the pilot and professor feedback showed were too granular to record consistenly. We replaced it with a weather question because weather condition and temperature were still being collected. We also rewrote "studying quality" as "focused, distraction-free studying" so that it could be answered with measurable attributes (noise level and occupancy) instead of a personal judgment.
 
 **Assignment 2: questions were shaped by what the data could answer**
 Once we started exploring, we changed the questions again to match the attributes that actually supported analysis. The weather question became a comparison of high-traffic and low-traffic spaces, using a traffic level attribute we derived during data preparation. The distraction-free question also became a more testable relationship between noise and seat availability. The popularity question changed and included day of week once we derived that attribute from the data.
 
 **Assignment 4: a more specific final focus**
-The final dashboard centers on two questions: which locations are reliable for finding a seat, and how availability changes across times of day and weekdays. Our main visualization had been built, refind, and evaluated around these questions in Assignments 2 and 3. They're also the question that a student can act on more directly when choosing hwere to go. The noise and traffic questinos contribute to our understanding of the spaces in assignment 2, but the final dashboard doesn't use them.
+The final dashboard centers on two questions: which locations are reliable for finding a seat, and how availability changes across times of day and weekdays. Our main visualization had been built, refind, and evaluated around these questions in Assignments 2 and 3. They're also the question that a student can act on more directly when choosing where to go. The noise and traffic questions contribute to our understanding of the spaces in assignment 2, but the final dashboard doesn't use them.
 
 ### Evolution of Questions and Data
 
@@ -225,7 +225,7 @@ The final dashboard centers on two questions: which locations are reliable for f
 |:---|:---|:---|:---|
 | Around a certain time, where are the most available spaces to study? | Which locations are the most reliable for finding open seating? Which study spaces are the most reliable for finding available space? | Main question is findings 1 and 3 (reliability scatterplot and weekday filter) |
 | Which spaces provide the studying quality I want? | Which study spaces are best suited for focused, distraction-free studying? | Are the quietest study spaces also the hardest spaces to find a seat? | Explored in Assignment 2 (ranked bar charts), but was not added in the final dashboard |
-| Which study spaces best fit different study activities? | How does the popularity of different stuyd spaces change? | How do occupancy patterns vary across location, time of day, and day of week | Main question: Findings 2 and 3 (temporal line chart, weekday filter), reframed around availability |
+| Which study spaces best fit different study activities? | How does the popularity of different study spaces change? | How do occupancy patterns vary across location, time of day, and day of week | Main question: Findings 2 and 3 (temporal line chart, weekday filter), reframed around availability |
 
 #### **How the Data Evolved**
 
@@ -241,14 +241,14 @@ Our initial data collection plan used 23 attributes, 14 locations, and hourly vi
 
 We also set observation rules to keep the collections consistent: chairs holding belongings counted as occupied unless there was an owner next to it, and couch capacity was based on the circles and stitched seat segments. These rules helped us produce consistent findings.
 
-In assignment 2, we prepared the data in Pandas. We merged the weather and study data on date and time, then we derived the capacity, occupancy rate, availability rate, day of week, and traffic level. Checking capacity's summary statistics showed that there was an unusually high maximum for the 1st Floor CS Study Lonuge. We looked into it and fixed the data-entry typos. We also removed observations taken outside of the five final time slots and saved the result as `transformed_study_data.csv`.
+In assignment 2, we prepared the data in Pandas. We merged the weather and study data on date and time, then we derived the capacity, occupancy rate, availability rate, day of week, and traffic level. Checking capacity's summary statistics showed that there was an unusually high maximum for the 1st Floor CS Study Lounge. We looked into it and fixed the data-entry typos. We also removed observations taken outside of the five final time slots and saved the result as `transformed_study_data.csv`.
 
-The most notable of these transformations was availability rate. Raw open-seat counts can't be compared across areas of very different sizes. For example, ten open seats in a small area is different than ten open seats in a large hallway area. We divided open seats by capacity and put every location on the same 0-100% scale. This made the reliability scatterplot possible, because carping mean availability and its standard deviation across locations only makes sense with a common scale. Every chart in the final dashboard is built on this rate: `app.py` groups it by location (mean, standard deviation, and count) for the scatterplot, and by location and time for the line chart. Similarly, the day_of_week attribute we derived for the assignment 2 heatmap later became the basis for the assignment 4 weekday filter.
+The most notable of these transformations was availability rate. Raw open-seat counts can't be compared across areas of very different sizes. For example, ten open seats in a small area is different than ten open seats in a large hallway area. We divided open seats by capacity and put every location on the same 0-100% scale. This made the reliability scatterplot possible, because capping mean availability and its standard deviation across locations only makes sense with a common scale. Every chart in the final dashboard is built on this rate: `app.py` groups it by location (mean, standard deviation, and count) for the scatterplot, and by location and time for the line chart. Similarly, the day_of_week attribute we derived for the assignment 2 heatmap later became the basis for the assignment 4 weekday filter.
 
 ### Evolution of Visual Design
 
 #### **Assignment 1: Sketching a Wide Variety of Encodings**
-Before we had full data, our sketches looked at a wide range of forms: a radial clock for noise, floor plans with segmented bars and dot charts, calendar glphs for weather, a circle-xize matrix on floor plans, a heatmap, and scatterplot
+Before we had full data, our sketches looked at a wide range of forms: a radial clock for noise, floor plans with segmented bars and dot charts, calendar graphs for weather, a circle-size matrix on floor plans, a heatmap, and scatterplot
 
 [Radial Clock Noise Sketch](Visualizations_1/Average_dB_pie_colors.jpeg)
 **Figure 14.** Assignment 1 radial clock sketch encoding average noise level by time of day for a single study space.
@@ -397,9 +397,9 @@ Over the semester, our project moved from describing study spaces to supporting 
 
 **Problem:** Selecting a study location in the temporal line chart was less intuitive than in the scatterplot. Users must click directly on one of a location's five markers, and clicking anywhere else along the connecting line does not select that location. Many users would naturally expect to click anywhere on a line.
 
-**Why It Was Challenging:** The dashboard uses linked selection, so a location selected in one visualization should also be highlighted in the other. However, the temporal chart is made up of separate markers joined by lines, and Poltly's selection works on individual data points. The line segments between markers are not data points, so they cannot be selected. Making selection easier without selecting nearby points by accident was difficult.
+**Why It Was Challenging:** The dashboard uses linked selection, so a location selected in one visualization should also be highlighted in the other. However, the temporal chart is made up of separate markers joined by lines, and Plotly's selection works on individual data points. The line segments between markers are not data points, so they cannot be selected. Making selection easier without selecting nearby points by accident was difficult.
 
-**Approaches and Resolution:** I experimented with adjusting the chart's interaction settings to make the markers easier to hit. The chart already used 'hovermode="closest"' with hoverdistance=30', which sets how many pixels away the pointer can be from a marker and still register it. The markers were drawn at size 8, which controls how large they appear. I also added 'clickDistance=10' to the chart configuration to give the pointer more room to move while still counting as a click. None of these setting smade the connecting line selectable, because the settings act on the five markers per location and the line has nothing to select. A more forgiving setup also made it more likely that markers from different locations would be selected by accident when they were close together. I ultimately retained point-based selection instead of adding a less accurate interaction, and I added instructions to  the dashboard explaining that users should click a marker rather than the connecting line.
+**Approaches and Resolution:** I experimented with adjusting the chart's interaction settings to make the markers easier to hit. The chart already used `hovermode="closest"` with `hoverdistance=30`, which sets how many pixels away the pointer can be from a marker and still register it. The markers were drawn at size 8, which controls how large they appear. I also added 'clickDistance=10' to the chart configuration to give the pointer more room to move while still counting as a click. None of these settings made the connecting line selectable, because the settings act on the five markers per location and the line has nothing to select. A more forgiving setup also made it more likely that markers from different locations would be selected by accident when they were close together. I ultimately retained point-based selection instead of adding a less accurate interaction, and I added instructions to  the dashboard explaining that users should click a marker rather than the connecting line.
 
 **Remaining Limitation:** 
 Users must still click directly on one of the five markers to trigger linked selection. The dashboard instructions help explain this, but the behavior is still a limitation of the current implementation.
@@ -411,9 +411,10 @@ Users must still click directly on one of the five markers to trigger linked sel
 The temporal chart uses markers for the five time periods and connecting lines to show how availability changes through the day. Selection interaction is based on the markers, so users must click directly on a marker to select a location.
 
 ![Challenge 1 Pic 1](Visualizations_4/challenge_1_pic_1.png)
-**Figure 28.** Temporal Availability Line Chart, where selection works on the markers but not on the connecitng lines.
 
-These are the itneraction settings I tried in the temporal chart. None of them made the line itself selectable.
+**Figure 28.** Temporal Availability Line Chart, where selection works on the markers but not on the connecting lines.
+
+These are the interaction settings I tried in the temporal chart. None of them made the line itself selectable.
 
 ```python
 # pointer distance for registering a marker
@@ -425,14 +426,17 @@ st.plotly_chart(fig2, ..., config={"clickDistance": 10})
 ```
 
 ![Challenge 1 Pic 2](Visualizations_4/challenge_1_pic_2.png)
+
 **Figure 29.** Testing the hover and click-distance settings on the temporal line chart.
 
 ![Challenge 1 Pic 3](Visualizations_4/challenge_1_pic_3.png)
+
 **Figure 30.** Result of the interaction settings, which still did not allow selection along the connecting line.
  
 Because the limitation remained, I added instructions to the dashboard's "How to use this dashboard" section. They do not remove the limitation, but they tell users to select one of the five markers rather than the line.
 
 ![Challenge 1 Pic 4](Visualizations_4/challenge_1_pic_4.png)
+
 **Figure 31.** Dashboard instructions explaining that a location is selected by clicking a marker in the temporal chart.
  
 ### Challenge 2: Maintaining Consistent Colors Across Visualizations
@@ -441,9 +445,9 @@ Because the limitation remained, I added instructions to the dashboard's "How to
 
 **Why It Was Challenging:** The dashboard uses two separate Plotly charts, and relying on their default color assignments and category ordering did not guarantee that they would match. Both charts show the same six study locations, so any mismatch in color or legend order made comparisons and linked selection harder to follow.
 
-**Approaches and Resolution:** I created an explicit color mapping that assigns a one color to each study location and applied it to both charts with Plotly's color_discrete_map parameter. I also defined a shared location_order and applied it to both charts with category_orders parameter. Each location now keeps the same color and legend position in both visualizations.
+**Approaches and Resolution:** I created an explicit color mapping that assigns one color to each study location and applied it to both charts with Plotly's color_discrete_map parameter. I also defined a shared location_order and applied it to both charts with category_orders parameter. Each location now keeps the same color and legend position in both visualizations.
 
-**Remaining Limitation:** The colors and order are hard-coded for the current six locations. Adding or renaiming a location requires editing the shared dictionary, and the name must match the data exactly. A name that does not match is not flagged. Plotly assigns it a default color instead, so the consistency would break without any error. For example, the dataset uses "4th Floor Study lounge" with a lowercase "l", and the mapping uses the same spelling. Each chart also still has its own legend, so users see the same six entries twice.
+**Remaining Limitation:** The colors and order are hard-coded for the current six locations. Adding or renaming a location requires editing the shared dictionary, and the name must match the data exactly. A name that does not match is not flagged. Plotly assigns it a default color instead, so the consistency would break without any error. For example, the dataset uses "4th Floor Study lounge" with a lowercase "l", and the mapping uses the same spelling. Each chart also still has its own legend, so users see the same six entries twice.
 
 **What I Learned:** Visual consistency across multiple charts should be explicitly controlled rather than relying on default chart behavior. Shared color mappings and category ordering makes it easier to recognize the same categories in different views and reduces confusion when comparing them.
 
@@ -452,11 +456,13 @@ Because the limitation remained, I added instructions to the dashboard's "How to
 The original Study Space Reliability Scatterplot shows the initial color assignments and legend ordering before any mappings was applied. The 1st Floor Sandella Cafe is selected to make its assigned color easy to see.
 
 ![Challenge 2 Scatterplot](Visualizations_4/challenge_line_chart_color.png)
+
 **Figure 32.** Original Study Space Reliability Scatterplot with the 1st Floor Sandella Cafe selected, before consistent colors were applied.
 
 The original Temporal Availability Line Chart shows the same selected study location. Comparing the two screenshots reveals that the location appeared in a different color and legend position across the visualizations, making it harder to follow the same location between charts.
 
 ![Challenge 2 Temporal Line Chart](Visualizations_4/challenge_scatterplot_color.png)
+
 **Figure 33.** Original Temporal Availability Line Chart with the same location selected, showing a different color and legend position.
 
 To fix both problems, I defined a shared `location_colors` dictionary and a `location_order` list, then applied them to both charts.
@@ -469,12 +475,15 @@ fig2 = px.line(...,    color="location", category_orders={"location": location_o
 ```
 
 ![Challenge 2 Pic 1](Visualizations_4/challenge_2_pic_1.png)
+
 **Figure 34.** Dashboard after applying the shared color mapping and legend order (view 1 of 3).
 
 ![Challenge 2 Pic 2](Visualizations_4/challenge_2_pic_2.png)
+
 **Figure 35.** Dashboard after applying the shared color mapping and legend order (view 2 of 3).
 
 ![Challenge 2 Pic 3](Visualizations_4/challenge_2_pic_3.png)
+
 **Figure 36.** Dashboard after applying the shared color mapping and legend order (view 3 of 3).
 
 ## Team Contributions
@@ -514,3 +523,85 @@ Both team members contributed to every assignment. The table below shows who led
 | **Documentation** | Evolution of the project (Task 3); first draft of the contributions (Task 4) | Interface description (Task 1); findings (Task 2); technical challenges and evidence (Task 4); revised contributions | `Assignment_4.md` |
 
 ## Extra Credit: Automated Reliability Clustering & Parameter Control
+
+### Analytical Motivation & Domain Question
+
+In the reliability scatterplot, locations are split into four quadrants using fixed reference lines at the mean availability across the six spots (53.64%) and the mean standard deviation (20.47 percentage points). Those cutoffs are straightforward to read, but they force hard boundaries between spots that are fairly close—for example, 2nd Floor Collaborative (52.91%) and 4th Floor Study lounge (57.53%) are only 4.6 points apart, yet land in different availability quadrants.
+
+K-Means clustering groups the six locations by similarity instead of arbitrary cutoffs, updating automatically when the weekday filter changes. We added it to explore four questions:
+
+1. **Similar behavior:** Do locations with similar average availability also have similar day-to-day spread?
+2. **Swinging vs. steady spots:** Do locations with a sharp morning-to-midday drop separate cleanly from steadier ones?
+3. **Comparison with quadrants:** Where clustering disagrees with the manual quadrants, which locations sit near a boundary?
+4. **Stability:** How much do the groups shift when we change `k`, the features, or the weekday filter?
+
+### Interactive Parameter Control
+
+The clustering view sits below the main charts and responds to the same weekday filter, along with three sidebar controls:
+
+| Control | Options | What It Does |
+|:---|:---|:---|
+| **Number of clusters (k)** | Slider: 2 to 4 (default: 3) | Sets how many groups K-Means forms |
+| **Cluster locations on** | *Mean availability + Std dev* or *Mean availability + Midday drop (9 AM minus 1 PM)* | Switches between overall spread and the morning-to-midday drop |
+| **Standardize features** | On (default) / Off | Scales features to mean 0 and SD 1 so scale differences don't skew distance |
+
+When you adjust these controls, the dashboard updates:
+
+- **Cluster scatterplot:** Plots the six locations colored by cluster with black `X` markers for cluster centroids. Clusters are ordered from highest to lowest mean availability (`Cluster 1` first).
+- **Silhouette scores:** Shows the score for the current `k` alongside `k = 2, 3, 4` for comparison.
+- **Tables:** A cluster summary table (members, average availability, average SD, average midday drop) and a membership table comparing each location's cluster to its manual quadrant.
+- **Linked highlight:** Draws a ring around whichever location is currently selected in the top two charts.
+
+Clustering runs with `n_init=10` and `random_state=42` on the filtered data. Midday drop is calculated as mean availability at 9 AM minus mean availability at 1 PM.
+
+![Extra Credit Clustering k=3](Visualizations_4/extra_credit_k3.png)
+
+*Figure E1. K-Means clusters at k = 3 using mean availability and standard deviation across all weekdays (`X` marks centroids).*
+
+![Extra Credit Clustering k=2](Visualizations_4/extra_credit_k2.png)
+
+*Figure E2. K-Means clusters at k = 2 on the same features, splitting into a high-variability pair and a four-location group.*
+
+![Extra Credit Controls and Summary Table](Visualizations_4/extra_credit_controls.png)
+
+*Figure E3. Sidebar clustering controls alongside the cluster summary and membership tables.*
+
+### Analytical Example: k = 2 vs. k = 3
+
+With all weekdays selected and features standardized (`n_init=10`, `random_state=42`), the six locations group as follows:
+
+| Location | Mean availability (%) | Std dev (pp) | Manual quadrant | k = 2 | k = 3 |
+|:---|---:|---:|:---|:---|:---|
+| 1st Floor CS Study Lounge | 71.84 | 14.02 | High availability, low variability | Stable group | Cluster 1 (most available) |
+| 4th Floor Study lounge | 57.53 | 15.86 | High availability, low variability | Stable group | Cluster 2 |
+| 2nd Floor CS Study Lounge Collaborative | 52.91 | 16.33 | Low availability, low variability | Stable group | Cluster 2 |
+| 1st Floor Lobby Area | 43.01 | 15.18 | Low availability, low variability | Stable group | Cluster 2 |
+| 1st Floor Sandella Cafe | 56.16 | 29.70 | High availability, high variability | High-variability group | Cluster 3 |
+| 2nd Floor CS Study Lounge Quiet | 40.41 | 31.73 | Low availability, high variability | High-variability group | Cluster 3 |
+
+**Cluster centers**
+
+| Setting | Cluster | Locations | Avg. mean availability (%) | Avg. std dev (pp) |
+|:---|:---|:---|---:|---:|
+| k = 2 | Stable group | CS Lounge, Lobby, Collaborative, 4th Floor | 56.32 | 15.35 |
+| k = 2 | High-variability group | Sandella Cafe, Quiet | 48.28 | 30.71 |
+| k = 3 | Cluster 1 | CS Lounge | 71.84 | 14.02 |
+| k = 3 | Cluster 2 | Lobby, Collaborative, 4th Floor | 51.15 | 15.79 |
+| k = 3 | Cluster 3 | Sandella Cafe, Quiet | 48.28 | 30.71 |
+
+**Moving from k = 2 to k = 3.** Sandella Cafe and the Quiet lounge stay paired together in both settings. Raising `k` to 3 splits off the 1st Floor CS Study Lounge (71.84% mean availability—roughly 20 points above the other three lower-spread spots), which aligns with it staying highest across weekdays in the line chart. At `k = 4`, CS Lounge, Sandella Cafe, and Quiet lounge each become singletons, leaving only Lobby, Collaborative, and 4th Floor grouped together.
+
+**Where clustering and manual quadrants differ.** The manual quadrants split Sandella Cafe (`High/High`) and 2nd Floor Quiet (`Low/High`) because their means sit on opposite sides of 53.64%. K-Means groups them together because both have much higher standard deviations (29.70 and 31.73) than the other four spots (14.02 to 16.33), driven by strong morning/evening availability (Sandella: 80.01% at 9 AM, 85.93% at 5 PM; Quiet: 70.53% at 9 AM, 73.31% at 5 PM) followed by a sharp drop at 1 PM (26.19% and 9.10%).
+
+**Choosing k.** Silhouette score peaks at `k = 2` (0.40) and drops at `k = 3` (0.34) and `k = 4` (0.24). Statistically `k = 2` is cleaner, while `k = 3` is more useful if you want to isolate the single highest-availability, low-spread space—which is why `k` is left adjustable.
+
+**Switching to midday drop.** Using midday drop (`9 AM - 1 PM`) instead of standard deviation at `k = 3` (standardized, silhouette 0.33) produces the same three groups. Sandella Cafe (53.82 pp) and Quiet lounge (61.43 pp) drop far more than the other four locations (23.48 to 30.44 pp), pointing to the midday dip as a main driver of their variability.
+
+### Limitations
+
+- **Small sample (n = 6).** With only six locations, shifting one space or changing `k` can noticeably alter clusters and silhouette scores, so treat this as exploratory rather than definitive.
+- **Feature scaling sensitivity.** Mean availability (40.41%–71.84%) and standard deviation (14.02–31.73 pp) have different spreads. Turning standardization off at `k = 2` shifts the split to `{CS Lounge, Collaborative, 4th Floor}` vs. `{Lobby, Sandella Cafe, Quiet}` and lowers silhouette from 0.40 to 0.23, making mean availability weigh more heavily.
+- **Choice of k.** There is no single right `k`; silhouette favors `k = 2`, while `k = 4` creates three single-location clusters that don't reflect shared group behavior.
+- **Small weekday subsamples.** Filtering to a single weekday leaves 3 dates per location (15 total dates across three weeks). At `k = 3`, Monday and Thursday match the overall grouping, while Tuesday isolates Quiet and CS Lounge, Wednesday gives `{CS Lounge, 4th Floor}`, `{Lobby, Collaborative}`, and `{Sandella Cafe, Quiet}`, and Friday isolates Lobby and Quiet. Silhouette also swings from 0.25 (Friday) to 0.50 (Wednesday), so single-day clusters only describe those three observations.
+- **Two dimensions only.** Clustering on summary metrics misses *when* peaks or dips happen beyond the chosen pair; use the temporal chart alongside it to see full-day patterns.
+- **Snapshot in time.** Data covers September 21 to October 9, 2026, so patterns may not hold later in the term.
